@@ -7,3 +7,10 @@
 body {
   width: 400px;
   padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000000;
+  color: #ffeb3b;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(255, 235, 59, 0.3);
+}
+
