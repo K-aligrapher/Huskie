@@ -25,3 +25,7 @@ h1 {
   font-size: 28px;
   color: #ffeb3b;
   text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
