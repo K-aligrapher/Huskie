@@ -39,3 +39,7 @@ button {
   flex: 1;
   padding: 14px 20px;
   font-size: 14px;
+  font-weight: bold;
+  border: 2px solid #ffeb3b;
+  border-radius: 8px;
+  cursor: pointer;
