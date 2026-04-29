@@ -48,3 +48,8 @@ button {
   letter-spacing: 1px;
 }
 
+.btn-start {
+  background: #ffeb3b;
+  color: #000000;
+}
+
