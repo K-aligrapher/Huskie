@@ -53,3 +53,9 @@ button {
   color: #000000;
 }
 
+.btn-start:hover:not(:disabled) {
+  background: #fff059;
+  box-shadow: 0 4px 12px rgba(255, 235, 59, 0.5);
+  transform: translateY(-2px);
+}
+
