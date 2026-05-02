@@ -61,3 +61,8 @@ button {
 
 .btn-start:disabled {
   background: #999;
+  border-color: #666;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
