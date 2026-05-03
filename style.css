@@ -66,3 +66,9 @@ button {
   opacity: 0.5;
 }
 
+.btn-stop {
+  background: transparent;
+  color: #ffeb3b;
+  border: 2px solid #ffeb3b;
+}
+
