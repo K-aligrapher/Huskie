@@ -75,3 +75,7 @@ button {
 .btn-stop:hover:not(:disabled) {
   background: #ffeb3b;
   color: #000000;
+  box-shadow: 0 4px 12px rgba(255, 235, 59, 0.5);
+  transform: translateY(-2px);
+}
+
