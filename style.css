@@ -85,3 +85,6 @@ button {
   border-color: #666;
 }
 
+.status {
+  padding: 12px;
+  background: rgba(255, 235, 59, 0.1);
