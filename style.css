@@ -88,3 +88,8 @@ button {
 .status {
   padding: 12px;
   background: rgba(255, 235, 59, 0.1);
+  border-left: 4px solid #ffeb3b;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 13px;
+  min-height: 40px;
