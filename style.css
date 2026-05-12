@@ -106,3 +106,10 @@ button {
   font-size: 12px;
   min-height: 50px;
   word-wrap: break-word;
+  white-space: normal;
+  font-style: italic;
+  color: rgba(255, 235, 59, 0.9);
+  max-height: 100px;
+  overflow-y: auto;
+}
+
