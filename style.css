@@ -121,3 +121,6 @@ button {
   border: 1px dashed rgba(255, 235, 59, 0.4);
 }
 
+.tips h3 {
+  color: #ffeb3b;
+  margin-bottom: 8px;
