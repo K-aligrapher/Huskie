@@ -133,3 +133,10 @@ button {
   padding-left: 10px;
 }
 
+.tips li {
+  color: rgba(255, 235, 59, 0.85);
+  margin: 4px 0;
+  padding-left: 15px;
+  position: relative;
+}
+
