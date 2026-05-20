@@ -140,3 +140,5 @@ button {
   position: relative;
 }
 
+.tips li:before {
+  content: "→";
