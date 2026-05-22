@@ -142,3 +142,8 @@ button {
 
 .tips li:before {
   content: "→";
+  position: absolute;
+  left: 0;
+  color: #ffeb3b;
+  font-weight: bold;
+}
