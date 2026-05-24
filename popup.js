@@ -4,3 +4,8 @@ let isListening = false;
 let lastCommandTime = 0;
 const commandDelay = 1500;
 
+function setStatus(msg, color = "") {
+  const el = document.getElementById("status");
+  el.textContent = msg;
+  el.style.color = color;
+}
