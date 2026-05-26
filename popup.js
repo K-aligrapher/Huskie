@@ -9,3 +9,4 @@ function setStatus(msg, color = "") {
   el.textContent = msg;
   el.style.color = color;
 }
+
