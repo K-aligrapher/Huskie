@@ -10,3 +10,7 @@ function setStatus(msg, color = "") {
   el.style.color = color;
 }
 
+function setTranscript(msg) {
+  document.getElementById("transcript").textContent = msg;
+}
+
