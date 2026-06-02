@@ -26,3 +26,9 @@ async function startListening() {
     return;
   }
 
+  // Inject content script manually in case it's not loaded yet
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ["content.js"]
+    });
