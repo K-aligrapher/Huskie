@@ -19,3 +19,10 @@ async function getActiveTab() {
   return tabs[0];
 }
 
+async function startListening() {
+  const tab = await getActiveTab();
+  if (!tab) {
+    setStatus("❌ No active tab found", "red");
+    return;
+  }
+
