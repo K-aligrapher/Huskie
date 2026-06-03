@@ -32,3 +32,7 @@ async function startListening() {
       target: { tabId: tab.id },
       files: ["content.js"]
     });
+  } catch (e) {
+    console.log("Script injection note:", e.message);
+  }
+
