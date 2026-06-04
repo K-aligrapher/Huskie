@@ -36,3 +36,6 @@ async function startListening() {
     console.log("Script injection note:", e.message);
   }
 
+  setStatus("⏳ Starting microphone...", "#ff9800");
+  setTranscript("Waiting for speech...");
+  
