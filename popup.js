@@ -39,3 +39,8 @@ async function startListening() {
   setStatus("⏳ Starting microphone...", "#ff9800");
   setTranscript("Waiting for speech...");
   
+  // Tell content script to start listening
+  chrome.tabs.sendMessage(tab.id, { type: "START_RECOGNITION" }, (response) => {
+    if (chrome.runtime.lastError) {
+      console.error(chrome.runtime.lastError);
+      setStatus("❌ Cannot listen on this page (Try a normal website like google.com)", "red");
