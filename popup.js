@@ -62,3 +62,8 @@ function stopListening() {
 
   isListening = false;
   document.getElementById("start").disabled = false;
+  document.getElementById("stop").disabled = true;
+  setStatus("⏹ Stopped. Click Start to begin.", "");
+  setTranscript("Waiting for speech...");
+}
+
