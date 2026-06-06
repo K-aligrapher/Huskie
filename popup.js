@@ -60,3 +60,5 @@ function stopListening() {
     }
   });
 
+  isListening = false;
+  document.getElementById("start").disabled = false;
