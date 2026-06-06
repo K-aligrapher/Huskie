@@ -47,3 +47,9 @@ async function startListening() {
       setTranscript("Error: Restricted page");
       return;
     }
+    isListening = true;
+    document.getElementById("start").disabled = true;
+    document.getElementById("stop").disabled = false;
+  });
+}
+
