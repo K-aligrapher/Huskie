@@ -44,3 +44,6 @@ async function startListening() {
     if (chrome.runtime.lastError) {
       console.error(chrome.runtime.lastError);
       setStatus("❌ Cannot listen on this page (Try a normal website like google.com)", "red");
+      setTranscript("Error: Restricted page");
+      return;
+    }
