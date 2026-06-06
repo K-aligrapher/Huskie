@@ -53,3 +53,10 @@ async function startListening() {
   });
 }
 
+function stopListening() {
+  chrome.tabs.query({ active: true, lastFocusedWindow: true }, (tabs) => {
+    if (tabs[0]) {
+      chrome.tabs.sendMessage(tabs[0].id, { type: "STOP_RECOGNITION" });
+    }
+  });
+
