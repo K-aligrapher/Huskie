@@ -67,3 +67,8 @@ function stopListening() {
   setTranscript("Waiting for speech...");
 }
 
+// Listen for messages from content script (relayed via background)
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg.type === "VOICE_STATUS") {
+    if (msg.status === "listening") {
+      setStatus("🎤 Listening... speak a command", "#4caf50");
