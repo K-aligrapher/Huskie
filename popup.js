@@ -72,3 +72,8 @@ chrome.runtime.onMessage.addListener((msg) => {
   if (msg.type === "VOICE_STATUS") {
     if (msg.status === "listening") {
       setStatus("🎤 Listening... speak a command", "#4caf50");
+    } else if (msg.status === "stopped") {
+      setStatus("⏹ Stopped.", "");
+    }
+  }
+
