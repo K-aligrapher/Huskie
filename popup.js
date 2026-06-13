@@ -77,3 +77,9 @@ chrome.runtime.onMessage.addListener((msg) => {
     }
   }
 
+  if (msg.type === "VOICE_ERROR") {
+    setStatus("❌ " + msg.error, "red");
+    isListening = false;
+    document.getElementById("start").disabled = false;
+    document.getElementById("stop").disabled = true;
+  }
