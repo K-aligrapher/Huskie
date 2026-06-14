@@ -84,3 +84,7 @@ chrome.runtime.onMessage.addListener((msg) => {
     document.getElementById("stop").disabled = true;
   }
 
+  if (msg.type === "VOICE_TRANSCRIPT") {
+    const transcript = msg.transcript;
+    setTranscript("Heard: " + transcript);
+
