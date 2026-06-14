@@ -83,3 +83,4 @@ chrome.runtime.onMessage.addListener((msg) => {
     document.getElementById("start").disabled = false;
     document.getElementById("stop").disabled = true;
   }
+
