@@ -88,3 +88,10 @@ chrome.runtime.onMessage.addListener((msg) => {
     const transcript = msg.transcript;
     setTranscript("Heard: " + transcript);
 
+    if (Date.now() - lastCommandTime > commandDelay) {
+      lastCommandTime = Date.now();
+      setStatus("⚡ Running: " + transcript, "#ff9800");
+
+      chrome.runtime.sendMessage(
+        { type: "VOICE_COMMAND", command: transcript },
+        (response) => {
