@@ -95,3 +95,7 @@ chrome.runtime.onMessage.addListener((msg) => {
       chrome.runtime.sendMessage(
         { type: "VOICE_COMMAND", command: transcript },
         (response) => {
+          if (chrome.runtime.lastError) {
+            setStatus("❌ " + chrome.runtime.lastError.message, "red");
+            return;
+          }
