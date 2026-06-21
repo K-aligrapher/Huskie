@@ -99,3 +99,9 @@ chrome.runtime.onMessage.addListener((msg) => {
             setStatus("❌ " + chrome.runtime.lastError.message, "red");
             return;
           }
+          if (response && response.success) {
+            setStatus("✅ Done: " + transcript, "#4caf50");
+          } else {
+            const errorMsg = response && response.error ? response.error : "Unknown error";
+            setStatus("❌ Failed: " + errorMsg, "red");
+          }
