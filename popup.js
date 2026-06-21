@@ -105,3 +105,6 @@ chrome.runtime.onMessage.addListener((msg) => {
             const errorMsg = response && response.error ? response.error : "Unknown error";
             setStatus("❌ Failed: " + errorMsg, "red");
           }
+        }
+      );
+    }
