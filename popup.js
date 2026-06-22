@@ -108,3 +108,8 @@ chrome.runtime.onMessage.addListener((msg) => {
         }
       );
     }
+  }
+});
+
+document.getElementById("start").onclick = startListening;
+document.getElementById("stop").onclick = stopListening;
