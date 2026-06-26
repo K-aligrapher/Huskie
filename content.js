@@ -4,3 +4,6 @@
   if (window.__voiceAssistantContentLoaded) return;
   window.__voiceAssistantContentLoaded = true;
 
+  let recognition = null;
+  let isListening = false;
+
