@@ -7,3 +7,10 @@
   let recognition = null;
   let isListening = false;
 
+  function startRecognition() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      chrome.runtime.sendMessage({ type: "VOICE_ERROR", error: "SpeechRecognition not supported" });
+      return;
+    }
+
