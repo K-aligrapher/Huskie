@@ -14,3 +14,5 @@
       return;
     }
 
+    recognition = new SR();
+    recognition.continuous = true;
