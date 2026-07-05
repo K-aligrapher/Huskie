@@ -16,3 +16,7 @@
 
     recognition = new SR();
     recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.lang = "en-US";
+    recognition.maxAlternatives = 1;
+
