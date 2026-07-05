@@ -20,3 +20,8 @@
     recognition.lang = "en-US";
     recognition.maxAlternatives = 1;
 
+    recognition.onstart = () => {
+      isListening = true;
+      chrome.runtime.sendMessage({ type: "VOICE_STATUS", status: "listening" });
+    };
+
