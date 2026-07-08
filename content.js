@@ -25,3 +25,10 @@
       chrome.runtime.sendMessage({ type: "VOICE_STATUS", status: "listening" });
     };
 
+    recognition.onresult = (event) => {
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          const transcript = event.results[i][0].transcript.toLowerCase().trim();
+          if (transcript) {
+            chrome.runtime.sendMessage({ type: "VOICE_TRANSCRIPT", transcript });
+          }
