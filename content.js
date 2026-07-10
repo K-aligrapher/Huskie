@@ -32,3 +32,7 @@
           if (transcript) {
             chrome.runtime.sendMessage({ type: "VOICE_TRANSCRIPT", transcript });
           }
+        }
+      }
+    };
+
