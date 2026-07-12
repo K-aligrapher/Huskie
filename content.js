@@ -36,3 +36,6 @@
       }
     };
 
+    recognition.onerror = (event) => {
+      console.error("[Voice] Recognition error:", event.error);
+      if (event.error === "not-allowed") {
