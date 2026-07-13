@@ -39,3 +39,7 @@
     recognition.onerror = (event) => {
       console.error("[Voice] Recognition error:", event.error);
       if (event.error === "not-allowed") {
+        isListening = false;
+        chrome.runtime.sendMessage({ type: "VOICE_ERROR", error: "Microphone permission denied. Please allow mic access for this site." });
+      } else if (event.error === "no-speech") {
+        // Normal — keep going
