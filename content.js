@@ -48,3 +48,7 @@
       }
     };
 
+    recognition.onend = () => {
+      if (isListening) {
+        // Auto-restart if we're supposed to still be listening
+        setTimeout(() => {
