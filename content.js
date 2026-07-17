@@ -43,3 +43,8 @@
         chrome.runtime.sendMessage({ type: "VOICE_ERROR", error: "Microphone permission denied. Please allow mic access for this site." });
       } else if (event.error === "no-speech") {
         // Normal — keep going
+      } else {
+        chrome.runtime.sendMessage({ type: "VOICE_ERROR", error: event.error });
+      }
+    };
+
