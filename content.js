@@ -52,3 +52,10 @@
       if (isListening) {
         // Auto-restart if we're supposed to still be listening
         setTimeout(() => {
+          if (isListening) recognition.start();
+        }, 300);
+      } else {
+        chrome.runtime.sendMessage({ type: "VOICE_STATUS", status: "stopped" });
+      }
+    };
+
