@@ -59,3 +59,6 @@
       }
     };
 
+    recognition.start();
+  }
+
