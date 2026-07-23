@@ -62,3 +62,9 @@
     recognition.start();
   }
 
+  function stopRecognition() {
+    isListening = false;
+    if (recognition) {
+      recognition.stop();
+      recognition = null;
+    }
