@@ -70,3 +70,9 @@
     }
   }
 
+  // Listen for start/stop commands from the popup (via background)
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg.type === "START_RECOGNITION") {
+      if (!isListening) startRecognition();
+      sendResponse({ success: true });
+    }
