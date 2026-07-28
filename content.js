@@ -76,3 +76,7 @@
       if (!isListening) startRecognition();
       sendResponse({ success: true });
     }
+    if (msg.type === "STOP_RECOGNITION") {
+      stopRecognition();
+      sendResponse({ success: true });
+    }
