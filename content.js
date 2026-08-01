@@ -80,3 +80,7 @@
       stopRecognition();
       sendResponse({ success: true });
     }
+    return true;
+  });
+
+})();
