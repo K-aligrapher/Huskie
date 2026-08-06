@@ -8,3 +8,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         console.error("[BG] Command error:", err);
         sendResponse({ success: false, error: err.message });
       });
+    return true; // CRITICAL: keeps the message channel open for async response
+  }
+});
+
