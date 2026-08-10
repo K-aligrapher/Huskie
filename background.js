@@ -18,3 +18,6 @@ async function getNormalWindowId() {
     const focused = windows.find(w => w.focused);
     return focused ? focused.id : windows[0].id;
   }
+  return null;
+}
+
