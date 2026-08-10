@@ -12,3 +12,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 });
 
+async function getNormalWindowId() {
+  const windows = await chrome.windows.getAll({ windowTypes: ["normal"] });
+  if (windows.length > 0) {
+    const focused = windows.find(w => w.focused);
+    return focused ? focused.id : windows[0].id;
+  }
