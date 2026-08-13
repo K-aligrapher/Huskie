@@ -25,3 +25,8 @@ async function getActiveTab() {
   let tabs = await chrome.tabs.query({ active: true, windowId: chrome.windows.WINDOW_ID_CURRENT });
   // If current window has no tabs (like the popup window), fallback to a normal browser window
   if (!tabs || tabs.length === 0) {
+    const winId = await getNormalWindowId();
+    if (winId) {
+      tabs = await chrome.tabs.query({ active: true, windowId: winId });
+    }
+  }
