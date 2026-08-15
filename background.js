@@ -30,3 +30,6 @@ async function getActiveTab() {
       tabs = await chrome.tabs.query({ active: true, windowId: winId });
     }
   }
+  if (!tabs || tabs.length === 0) {
+    tabs = await chrome.tabs.query({ active: true }); // Last resort
+  }
