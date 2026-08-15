@@ -33,3 +33,7 @@ async function getActiveTab() {
   if (!tabs || tabs.length === 0) {
     tabs = await chrome.tabs.query({ active: true }); // Last resort
   }
+  if (!tabs || tabs.length === 0) throw new Error("No active tab found");
+  return tabs[0];
+}
+
