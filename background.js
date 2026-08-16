@@ -37,3 +37,9 @@ async function getActiveTab() {
   return tabs[0];
 }
 
+async function createTab(options = {}) {
+  const winId = await getNormalWindowId();
+  if (winId) options.windowId = winId;
+  return chrome.tabs.create(options);
+}
+
