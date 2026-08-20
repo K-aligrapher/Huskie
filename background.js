@@ -43,3 +43,10 @@ async function createTab(options = {}) {
   return chrome.tabs.create(options);
 }
 
+async function executeInTab(func, args = []) {
+  const tab = await getActiveTab();
+  const results = await chrome.scripting.executeScript({
+    target: { tabId: tab.id },
+    func,
+    args,
+  });
