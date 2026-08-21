@@ -53,3 +53,6 @@ async function executeInTab(func, args = []) {
   return results;
 }
 
+async function handleCommand(rawCommand) {
+  if (!rawCommand || !rawCommand.trim()) return "empty command";
+
