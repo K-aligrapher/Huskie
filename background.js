@@ -50,3 +50,6 @@ async function executeInTab(func, args = []) {
     func,
     args,
   });
+  return results;
+}
+
