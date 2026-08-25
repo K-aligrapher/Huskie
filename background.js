@@ -56,3 +56,9 @@ async function executeInTab(func, args = []) {
 async function handleCommand(rawCommand) {
   if (!rawCommand || !rawCommand.trim()) return "empty command";
 
+  // Split on "and then" / "then" / "and" for multi-step commands
+  const steps = rawCommand
+    .split(/\s+and\s+then\s+|\s+then\s+/i)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
