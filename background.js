@@ -62,3 +62,7 @@ async function handleCommand(rawCommand) {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  for (const step of steps) {
+    await processSingleCommand(step);
+    if (steps.length > 1) await sleep(800);
+  }
