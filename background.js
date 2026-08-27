@@ -66,3 +66,6 @@ async function handleCommand(rawCommand) {
     await processSingleCommand(step);
     if (steps.length > 1) await sleep(800);
   }
+  return "done";
+}
+
