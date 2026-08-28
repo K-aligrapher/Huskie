@@ -69,3 +69,7 @@ async function handleCommand(rawCommand) {
   return "done";
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
