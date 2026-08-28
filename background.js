@@ -73,3 +73,8 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+async function processSingleCommand(command) {
+  let cmd = command.toLowerCase().trim();
+  cmd = cmd.replace(/[.,!?]+$/, ""); // strip any trailing punctuation
+  console.log("[BG] Processing:", cmd);
+
