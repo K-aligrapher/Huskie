@@ -78,3 +78,11 @@ async function processSingleCommand(command) {
   cmd = cmd.replace(/[.,!?]+$/, ""); // strip any trailing punctuation
   console.log("[BG] Processing:", cmd);
 
+  // ===== TAB MANAGEMENT =====
+  // NOTE: specific checks MUST come before generic "open" check
+
+  if (cmd.includes("new tab") || cmd === "open tab") {
+    await createTab({});
+    return;
+  }
+
