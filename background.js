@@ -86,3 +86,5 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("close tab") || cmd === "close") {
+    const tab = await getActiveTab();
