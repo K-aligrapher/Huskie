@@ -88,3 +88,7 @@ async function processSingleCommand(command) {
 
   if (cmd.includes("close tab") || cmd === "close") {
     const tab = await getActiveTab();
+    await chrome.tabs.remove(tab.id);
+    return;
+  }
+
