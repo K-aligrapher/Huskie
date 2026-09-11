@@ -92,3 +92,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("duplicate tab")) {
+    const tab = await getActiveTab();
+    await chrome.tabs.duplicate(tab.id);
+    return;
+  }
+
