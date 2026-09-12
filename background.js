@@ -106,3 +106,7 @@ async function processSingleCommand(command) {
 
   if (cmd.includes("move tab left")) {
     const tab = await getActiveTab();
+    if (tab.index > 0) await chrome.tabs.move(tab.id, { index: tab.index - 1 });
+    return;
+  }
+
