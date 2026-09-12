@@ -98,3 +98,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("pin tab")) {
+    const tab = await getActiveTab();
+    await chrome.tabs.update(tab.id, { pinned: !tab.pinned });
+    return;
+  }
+
