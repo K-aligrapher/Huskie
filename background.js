@@ -104,3 +104,5 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("move tab left")) {
+    const tab = await getActiveTab();
