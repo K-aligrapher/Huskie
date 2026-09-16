@@ -121,3 +121,6 @@ async function processSingleCommand(command) {
     if (sessions.length > 0 && sessions[0].tab) {
       await chrome.sessions.restore(sessions[0].tab.sessionId);
     }
+    return;
+  }
+
