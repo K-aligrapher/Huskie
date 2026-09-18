@@ -124,3 +124,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("switch to tab") || cmd.includes("go to tab")) {
+    const wordToNum = { "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10 };
+    let match = cmd.match(/(\d+)/);
+    let index = -1;
+    if (match) {
