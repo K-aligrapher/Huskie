@@ -129,3 +129,8 @@ async function processSingleCommand(command) {
     let match = cmd.match(/(\d+)/);
     let index = -1;
     if (match) {
+      index = parseInt(match[1]) - 1;
+    } else {
+      for (const [word, num] of Object.entries(wordToNum)) {
+        if (cmd.includes(word)) { index = num - 1; break; }
+      }
