@@ -134,3 +134,5 @@ async function processSingleCommand(command) {
       for (const [word, num] of Object.entries(wordToNum)) {
         if (cmd.includes(word)) { index = num - 1; break; }
       }
+    }
+    
