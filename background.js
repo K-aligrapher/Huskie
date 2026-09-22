@@ -136,3 +136,9 @@ async function processSingleCommand(command) {
       }
     }
     
+    if (index >= 0) {
+      const winId = await getNormalWindowId();
+      const tabs = await chrome.tabs.query(winId ? { windowId: winId } : { windowType: "normal" });
+      // Sort by index
+      tabs.sort((a, b) => a.index - b.index);
+      if (tabs[index]) {
