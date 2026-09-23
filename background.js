@@ -147,3 +147,9 @@ async function processSingleCommand(command) {
       } else {
         throw new Error("Tab " + (index+1) + " not found");
       }
+    } else {
+      throw new Error("Please specify a tab number");
+    }
+    return;
+  }
+
