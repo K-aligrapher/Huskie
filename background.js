@@ -142,3 +142,8 @@ async function processSingleCommand(command) {
       // Sort by index
       tabs.sort((a, b) => a.index - b.index);
       if (tabs[index]) {
+        await chrome.tabs.update(tabs[index].id, { active: true });
+        await chrome.windows.update(tabs[index].windowId, { focused: true });
+      } else {
+        throw new Error("Tab " + (index+1) + " not found");
+      }
