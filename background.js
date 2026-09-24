@@ -155,3 +155,9 @@ async function processSingleCommand(command) {
 
   // ===== NAVIGATION =====
 
+  if (cmd.includes("refresh") || cmd.includes("reload")) {
+    const tab = await getActiveTab();
+    await chrome.tabs.reload(tab.id);
+    return;
+  }
+
