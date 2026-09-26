@@ -161,3 +161,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("go back") || cmd === "back") {
+    const tab = await getActiveTab();
+    await chrome.tabs.goBack(tab.id);
+    return;
+  }
+
