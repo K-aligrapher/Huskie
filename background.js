@@ -167,3 +167,5 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("go forward") || cmd === "forward") {
+    const tab = await getActiveTab();
