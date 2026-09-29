@@ -169,3 +169,7 @@ async function processSingleCommand(command) {
 
   if (cmd.includes("go forward") || cmd === "forward") {
     const tab = await getActiveTab();
+    await chrome.tabs.goForward(tab.id);
+    return;
+  }
+
