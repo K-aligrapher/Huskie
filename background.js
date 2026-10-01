@@ -173,3 +173,10 @@ async function processSingleCommand(command) {
     return;
   }
 
+  // ===== BROWSER PAGES (must be before generic "open") =====
+
+  if (cmd.includes("open bookmarks")) {
+    await createTab({ url: "chrome://bookmarks/" });
+    return;
+  }
+
