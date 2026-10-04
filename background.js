@@ -180,3 +180,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("open history")) {
+    await createTab({ url: "chrome://history/" });
+    return;
+  }
+
