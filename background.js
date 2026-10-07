@@ -189,3 +189,4 @@ async function processSingleCommand(command) {
     await createTab({ url: "chrome://settings/" });
     return;
   }
+
