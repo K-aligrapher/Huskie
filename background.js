@@ -185,3 +185,7 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("open settings")) {
+    await createTab({ url: "chrome://settings/" });
+    return;
+  }
