@@ -190,3 +190,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("open extensions")) {
+    await createTab({ url: "chrome://extensions/" });
+    return;
+  }
+
