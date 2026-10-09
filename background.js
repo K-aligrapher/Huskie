@@ -195,3 +195,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("open downloads")) {
+    await createTab({ url: "chrome://downloads/" });
+    return;
+  }
+
