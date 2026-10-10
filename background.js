@@ -212,3 +212,4 @@ async function processSingleCommand(command) {
     await chrome.bookmarks.create({ title: tab.title, url: tab.url });
     return;
   }
+
