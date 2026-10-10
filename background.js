@@ -205,3 +205,10 @@ async function processSingleCommand(command) {
     return;
   }
 
+  // ===== PRODUCTIVITY =====
+
+  if (cmd.includes("bookmark this page")) {
+    const tab = await getActiveTab();
+    await chrome.bookmarks.create({ title: tab.title, url: tab.url });
+    return;
+  }
