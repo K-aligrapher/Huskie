@@ -200,3 +200,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("open incognito")) {
+    await chrome.windows.create({ incognito: true });
+    return;
+  }
+
