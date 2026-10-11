@@ -213,3 +213,10 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("zoom in")) {
+    const tab = await getActiveTab();
+    const zoom = await chrome.tabs.getZoom(tab.id);
+    await chrome.tabs.setZoom(tab.id, Math.min(zoom + 0.25, 3));
+    return;
+  }
+
