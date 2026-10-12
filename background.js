@@ -223,3 +223,7 @@ async function processSingleCommand(command) {
   if (cmd.includes("zoom out")) {
     const tab = await getActiveTab();
     const zoom = await chrome.tabs.getZoom(tab.id);
+    await chrome.tabs.setZoom(tab.id, Math.max(zoom - 0.25, 0.25));
+    return;
+  }
+
