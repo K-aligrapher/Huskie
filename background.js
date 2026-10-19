@@ -227,3 +227,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("reset zoom")) {
+    const tab = await getActiveTab();
+    await chrome.tabs.setZoom(tab.id, 1);
+    return;
+  }
+
