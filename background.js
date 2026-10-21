@@ -239,3 +239,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("print")) {
+    await executeInTab(() => window.print());
+    return;
+  }
+
