@@ -246,3 +246,9 @@ async function processSingleCommand(command) {
 
   if (cmd.includes("clear cache")) {
     await chrome.browsingData.remove(
+      { since: Date.now() - 24 * 60 * 60 * 1000 },
+      { cache: true }
+    );
+    return;
+  }
+
