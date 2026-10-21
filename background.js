@@ -233,3 +233,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("take screenshot")) {
+    const dataUrl = await chrome.tabs.captureVisibleTab(null, { format: "png" });
+    if (dataUrl) await createTab({ url: dataUrl });
+    return;
+  }
+
