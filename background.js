@@ -244,3 +244,5 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("clear cache")) {
+    await chrome.browsingData.remove(
