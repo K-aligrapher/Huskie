@@ -254,3 +254,9 @@ async function processSingleCommand(command) {
 
   // ===== MEDIA =====
 
+  if (cmd === "mute" || cmd.includes("mute tab")) {
+    const tab = await getActiveTab();
+    await chrome.tabs.update(tab.id, { muted: true });
+    return;
+  }
+
