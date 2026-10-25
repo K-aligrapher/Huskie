@@ -260,3 +260,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd === "unmute" || cmd.includes("unmute tab")) {
+    const tab = await getActiveTab();
+    await chrome.tabs.update(tab.id, { muted: false });
+    return;
+  }
+
