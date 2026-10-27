@@ -266,3 +266,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd === "play" || cmd.includes("play video")) {
+    await executeInTab(() => {
+      const media = document.querySelector("video, audio");
+      if (media) media.play();
+    });
