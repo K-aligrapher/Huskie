@@ -271,3 +271,6 @@ async function processSingleCommand(command) {
       const media = document.querySelector("video, audio");
       if (media) media.play();
     });
+    return;
+  }
+
