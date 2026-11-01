@@ -274,3 +274,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd === "pause" || cmd.includes("pause video")) {
+    await executeInTab(() => {
+      const media = document.querySelector("video, audio");
+      if (media) media.pause();
+    });
