@@ -287,3 +287,8 @@ async function processSingleCommand(command) {
       const video = document.querySelector("video");
       if (video) {
         video.requestFullscreen();
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else {
+        document.documentElement.requestFullscreen();
+      }
