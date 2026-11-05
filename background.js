@@ -282,3 +282,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("fullscreen")) {
+    await executeInTab(() => {
+      const video = document.querySelector("video");
+      if (video) {
+        video.requestFullscreen();
