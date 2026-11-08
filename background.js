@@ -292,3 +292,7 @@ async function processSingleCommand(command) {
       } else {
         document.documentElement.requestFullscreen();
       }
+    });
+    return;
+  }
+
