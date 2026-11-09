@@ -302,3 +302,6 @@ async function processSingleCommand(command) {
       const btn = document.querySelector('[aria-label*="next" i], .ytp-next-button, [title*="Next" i]');
       if (btn) btn.click();
     });
+    return;
+  }
+
