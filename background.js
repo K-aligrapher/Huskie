@@ -296,3 +296,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  // NOTE: "next track" and "previous track" must come BEFORE generic search/open
+  if (cmd.includes("next track")) {
+    await executeInTab(() => {
+      const btn = document.querySelector('[aria-label*="next" i], .ytp-next-button, [title*="Next" i]');
+      if (btn) btn.click();
+    });
