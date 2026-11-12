@@ -305,3 +305,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("previous track") || cmd.includes("prev track")) {
+    await executeInTab(() => {
+      const btn = document.querySelector('[aria-label*="previous" i], .ytp-prev-button, [title*="Previous" i]');
+      if (btn) btn.click();
+    });
