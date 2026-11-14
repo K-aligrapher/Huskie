@@ -313,3 +313,10 @@ async function processSingleCommand(command) {
     return;
   }
 
+  // ===== PAGE INTERACTION =====
+
+  if (cmd.includes("scroll down")) {
+    await executeInTab(() => window.scrollBy({ top: 500, behavior: "smooth" }));
+    return;
+  }
+
