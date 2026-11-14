@@ -310,3 +310,6 @@ async function processSingleCommand(command) {
       const btn = document.querySelector('[aria-label*="previous" i], .ytp-prev-button, [title*="Previous" i]');
       if (btn) btn.click();
     });
+    return;
+  }
+
