@@ -325,3 +325,7 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("scroll to top")) {
+    await executeInTab(() => window.scrollTo({ top: 0, behavior: "smooth" }));
+    return;
+  }
