@@ -320,3 +320,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("scroll up")) {
+    await executeInTab(() => window.scrollBy({ top: -500, behavior: "smooth" }));
+    return;
+  }
+
