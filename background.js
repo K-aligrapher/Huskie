@@ -330,3 +330,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("scroll to bottom")) {
+    await executeInTab(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }));
+    return;
+  }
+
