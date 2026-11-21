@@ -329,3 +329,4 @@ async function processSingleCommand(command) {
     await executeInTab(() => window.scrollTo({ top: 0, behavior: "smooth" }));
     return;
   }
+
