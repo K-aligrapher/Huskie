@@ -335,3 +335,10 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("read page aloud") || cmd.includes("read aloud")) {
+    await executeInTab(() => {
+      const text = document.body.innerText.slice(0, 3000);
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    });
