@@ -342,3 +342,6 @@ async function processSingleCommand(command) {
       utterance.rate = 0.9;
       window.speechSynthesis.speak(utterance);
     });
+    return;
+  }
+
