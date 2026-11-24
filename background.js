@@ -345,3 +345,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("stop reading")) {
+    await executeInTab(() => window.speechSynthesis.cancel());
+    return;
+  }
+
