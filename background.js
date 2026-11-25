@@ -350,3 +350,7 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("toggle dark mode") || cmd.includes("dark mode")) {
+    await executeInTab(() => {
+      const existing = document.getElementById("__voice_dark_mode__");
+      if (existing) {
