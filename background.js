@@ -354,3 +354,10 @@ async function processSingleCommand(command) {
     await executeInTab(() => {
       const existing = document.getElementById("__voice_dark_mode__");
       if (existing) {
+        existing.remove();
+      } else {
+        const style = document.createElement("style");
+        style.id = "__voice_dark_mode__";
+        style.textContent = `html { filter: invert(1) hue-rotate(180deg) !important; } img, video { filter: invert(1) hue-rotate(180deg) !important; }`;
+        document.head.appendChild(style);
+      }
