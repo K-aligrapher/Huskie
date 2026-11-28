@@ -361,3 +361,7 @@ async function processSingleCommand(command) {
         style.textContent = `html { filter: invert(1) hue-rotate(180deg) !important; } img, video { filter: invert(1) hue-rotate(180deg) !important; }`;
         document.head.appendChild(style);
       }
+    });
+    return;
+  }
+
