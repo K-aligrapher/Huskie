@@ -365,3 +365,6 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("reading mode")) {
+    await executeInTab(() => {
+      const existing = document.getElementById("__voice_reading_mode__");
