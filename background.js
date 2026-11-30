@@ -368,3 +368,7 @@ async function processSingleCommand(command) {
   if (cmd.includes("reading mode")) {
     await executeInTab(() => {
       const existing = document.getElementById("__voice_reading_mode__");
+      if (existing) { existing.remove(); return; }
+      const style = document.createElement("style");
+      style.id = "__voice_reading_mode__";
+      style.textContent = `
