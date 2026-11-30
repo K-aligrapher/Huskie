@@ -372,3 +372,8 @@ async function processSingleCommand(command) {
       const style = document.createElement("style");
       style.id = "__voice_reading_mode__";
       style.textContent = `
+        body { max-width: 720px !important; margin: 0 auto !important; padding: 20px !important; font-size: 18px !important; line-height: 1.8 !important; }
+        nav, footer, aside, .sidebar, [class*="ad"], [class*="banner"] { display: none !important; }
+      `;
+      document.head.appendChild(style);
+    });
