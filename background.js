@@ -377,3 +377,6 @@ async function processSingleCommand(command) {
       `;
       document.head.appendChild(style);
     });
+    return;
+  }
+
