@@ -380,3 +380,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.startsWith("type ")) {
+    const text = cmd.replace(/^type\s+/i, "").trim();
+    await executeInTab((text) => {
+      const el = document.activeElement;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) {
+        if (el.isContentEditable) {
