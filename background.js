@@ -386,3 +386,7 @@ async function processSingleCommand(command) {
       const el = document.activeElement;
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) {
         if (el.isContentEditable) {
+          el.textContent += text;
+        } else {
+          const start = el.selectionStart;
+          const end = el.selectionEnd;
