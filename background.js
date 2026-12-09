@@ -390,3 +390,8 @@ async function processSingleCommand(command) {
         } else {
           const start = el.selectionStart;
           const end = el.selectionEnd;
+          el.value = el.value.slice(0, start) + text + el.value.slice(end);
+          el.selectionStart = el.selectionEnd = start + text.length;
+        }
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      }
