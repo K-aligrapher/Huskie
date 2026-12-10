@@ -395,3 +395,7 @@ async function processSingleCommand(command) {
         }
         el.dispatchEvent(new Event("input", { bubbles: true }));
       }
+    }, [text]);
+    return;
+  }
+
