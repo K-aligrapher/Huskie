@@ -399,3 +399,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("find on page") || cmd.includes("find ")) {
+    const keyword = cmd.replace(/find on page|find/i, "").trim();
+    if (keyword) {
+      await executeInTab((keyword) => { window.find(keyword); }, [keyword]);
+    }
