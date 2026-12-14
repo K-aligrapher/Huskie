@@ -404,3 +404,6 @@ async function processSingleCommand(command) {
     if (keyword) {
       await executeInTab((keyword) => { window.find(keyword); }, [keyword]);
     }
+    return;
+  }
+
