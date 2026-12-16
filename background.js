@@ -413,3 +413,7 @@ async function processSingleCommand(command) {
       const els = document.querySelectorAll('button, input[type="submit"], [role="button"], a');
       for (const el of els) {
         if (el.textContent.trim().toLowerCase().includes(name.toLowerCase())) {
+          el.click();
+          break;
+        }
+      }
