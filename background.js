@@ -407,3 +407,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("click ")) {
+    const buttonName = cmd.replace(/^click\s+/i, "").trim();
+    await executeInTab((name) => {
+      const els = document.querySelectorAll('button, input[type="submit"], [role="button"], a');
+      for (const el of els) {
+        if (el.textContent.trim().toLowerCase().includes(name.toLowerCase())) {
