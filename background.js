@@ -417,3 +417,7 @@ async function processSingleCommand(command) {
           break;
         }
       }
+    }, [buttonName]);
+    return;
+  }
+
