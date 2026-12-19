@@ -421,3 +421,8 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("translate page to")) {
+    const lang = cmd.replace(/translate page to/i, "").trim();
+    const langMap = { spanish: "es", french: "fr", german: "de", italian: "it", portuguese: "pt", russian: "ru", japanese: "ja", chinese: "zh", korean: "ko", hindi: "hi", arabic: "ar" };
+    const code = langMap[lang] || lang;
+    const tab = await getActiveTab();
