@@ -426,3 +426,7 @@ async function processSingleCommand(command) {
     const langMap = { spanish: "es", french: "fr", german: "de", italian: "it", portuguese: "pt", russian: "ru", japanese: "ja", chinese: "zh", korean: "ko", hindi: "hi", arabic: "ar" };
     const code = langMap[lang] || lang;
     const tab = await getActiveTab();
+    await createTab({ url: `https://translate.google.com/translate?sl=auto&tl=${code}&u=${encodeURIComponent(tab.url)}` });
+    return;
+  }
+
