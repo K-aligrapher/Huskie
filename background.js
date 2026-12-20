@@ -430,3 +430,9 @@ async function processSingleCommand(command) {
     return;
   }
 
+  if (cmd.includes("write an email about")) {
+    const topic = cmd.replace(/write an email about/i, "").trim();
+    await createTab({ url: `https://mail.google.com/mail/?view=cm&fs=1&body=${encodeURIComponent(topic)}` });
+    return;
+  }
+
