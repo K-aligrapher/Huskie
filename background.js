@@ -436,3 +436,5 @@ async function processSingleCommand(command) {
     return;
   }
 
+  // ===== SEARCH (must come before generic "open") =====
+
