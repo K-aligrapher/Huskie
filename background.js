@@ -438,3 +438,11 @@ async function processSingleCommand(command) {
 
   // ===== SEARCH (must come before generic "open") =====
 
+  if (cmd.startsWith("search for ") || cmd.startsWith("search ")) {
+    const query = cmd.replace(/^search for\s+|^search\s+/i, "").trim();
+    if (query) {
+      await createTab({ url: `https://www.google.com/search?q=${encodeURIComponent(query)}` });
+    }
+    return;
+  }
+
