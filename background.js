@@ -446,3 +446,5 @@ async function processSingleCommand(command) {
     return;
   }
 
+  // ===== OPEN URL (generic — must be LAST of open commands) =====
+
