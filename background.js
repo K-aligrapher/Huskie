@@ -448,3 +448,8 @@ async function processSingleCommand(command) {
 
   // ===== OPEN URL (generic — must be LAST of open commands) =====
 
+  if (cmd.startsWith("open ")) {
+    let url = cmd.replace(/^open\s+/i, "").trim();
+    if (!url) return;
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+      // Check if it looks like a domain
