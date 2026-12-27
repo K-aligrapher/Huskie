@@ -453,3 +453,9 @@ async function processSingleCommand(command) {
     if (!url) return;
     if (!url.startsWith("http://") && !url.startsWith("https://")) {
       // Check if it looks like a domain
+      if (url.includes(".")) {
+        url = "https://" + url;
+      } else {
+        // Treat as search
+        url = `https://www.google.com/search?q=${encodeURIComponent(url)}`;
+      }
