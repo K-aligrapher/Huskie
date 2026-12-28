@@ -459,3 +459,8 @@ async function processSingleCommand(command) {
         // Treat as search
         url = `https://www.google.com/search?q=${encodeURIComponent(url)}`;
       }
+    }
+    await createTab({ url });
+    return;
+  }
+
