@@ -464,3 +464,6 @@ async function processSingleCommand(command) {
     return;
   }
 
+  console.log("[BG] No command matched:", cmd);
+  throw new Error("unrecognized command");
+}
