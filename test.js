@@ -6,3 +6,4 @@ const first = (text) => parse(text)[0];
 
 assert.deepStrictEqual(names("open new tab and search cats"), ["openUrl"]);
 assert.deepStrictEqual(names("search salt and pepper"), ["openUrl"]);
+assert.deepStrictEqual(names("search for how to close tab"), ["openUrl"]);
