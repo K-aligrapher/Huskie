@@ -1,0 +1,52 @@
+// sidepanel.js - speech recognition and UI. The panel stays open while you change tabs.
+const $ = (id) => document.getElementById(id);
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let listening = false;
+
+function setStatus(text, isError = false) {
+  $("status").textContent = text;
+  $("status").classList.toggle("error", isError);
+}
+
+function setListening(on) {
+  listening = on;
+  $("mic").setAttribute("aria-pressed", String(on));
+  $("mic").setAttribute("aria-label", on ? "Stop listening" : "Start listening");
+}
+
+function stop() {
+  setListening(false);
+  if (recognition) recognition.stop();
+  setStatus("Stopped. Tap the mic to start again.");
+}
+
+function start() {
+  if (!Recognition) return setStatus("Speech recognition is not supported here", true);
+  recognition = new Recognition();
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.lang = "en-US";
+
+  recognition.onresult = (event) => {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const text = event.results[i][0].transcript.trim();
+      $("transcript").textContent = text;
+      if (event.results[i].isFinal && text) enqueue(text);
+    }
+  };
+  recognition.onerror = (event) => {
+    if (event.error === "no-speech" || event.error === "aborted") return;
+    setListening(false);
+    setStatus("Microphone error: " + event.error, true);
+  };
+  recognition.onend = () => {
+    // Chrome ends recognition after silence, so restart while we should be listening.
+    if (listening) setTimeout(() => listening && recognition.start(), 300);
+  };
+
+  recognition.start();
+  setListening(true);
+  setStatus("Listening...");
+}
+
