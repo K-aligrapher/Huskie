@@ -38,6 +38,9 @@ const HuskyActions = (() => {
     if (!tab) throw new Error("Tab " + (number || "?") + " not found");
     await chrome.tabs.update(tab.id, { active: true });
   };
+  handlers.reload = async () => chrome.tabs.reload((await activeTab()).id);
+  handlers.back = async () => chrome.tabs.goBack((await activeTab()).id);
+  handlers.forward = async () => chrome.tabs.goForward((await activeTab()).id);
 
   async function run(action) {
     const handler = handlers[action.name];
