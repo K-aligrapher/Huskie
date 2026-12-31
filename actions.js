@@ -84,6 +84,28 @@ const HuskyActions = (() => {
     window.speechSynthesis.speak(speech);
   });
   handlers.stopReading = () => inPage(() => window.speechSynthesis.cancel());
+  handlers.darkMode = () => inPage(() => {
+    const id = "__husky_dark__";
+    const existing = document.getElementById(id);
+    if (existing) return existing.remove();
+    const style = document.createElement("style");
+    style.id = id;
+    style.textContent = "html, img, video { filter: invert(1) hue-rotate(180deg) !important; }";
+    document.head.appendChild(style);
+  });
+  handlers.readingMode = () => inPage(() => {
+    const id = "__husky_reading__";
+    const existing = document.getElementById(id);
+    if (existing) return existing.remove();
+    const style = document.createElement("style");
+    style.id = id;
+    // Whole class names only, so "header" or "loading" are not hidden.
+    style.textContent = `
+      body { max-width: 720px !important; margin: 0 auto !important; padding: 20px !important; font-size: 18px !important; line-height: 1.8 !important; }
+      nav, footer, aside, .sidebar, .ad, .ads, .advert, .advertisement, .banner { display: none !important; }
+    `;
+    document.head.appendChild(style);
+  });
 
   async function run(action) {
     const handler = handlers[action.name];
