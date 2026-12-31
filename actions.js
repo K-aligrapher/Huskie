@@ -131,7 +131,10 @@ const HuskyActions = (() => {
       el.setRangeText(text, start, el.selectionEnd ?? start, "end");
       el.dispatchEvent(new Event("input", { bubbles: true }));
     }
-  }, text);
+    return true;
+  }, text).then((typed) => {
+    if (typed === false) throw new Error("I couldn't find a box to type in");
+  });
   handlers.find = (word) => inPage((word) => { window.find(word); }, word);
   handlers.openResult = async (number) => {
     const found = await inPage(async (number) => {
