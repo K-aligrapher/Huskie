@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Voice Assistant",
-  "version": "1.1",
-  "description": "Voice Control for Chrome",
+  "name": "Husky",
+  "version": "2.0",
+  "description": "Control Chrome with your voice",
   "permissions": [
     "tabs",
     "activeTab",
@@ -14,11 +14,17 @@
     "browsingData",
     "sessions"
   ],
-  "host_permissions": ["<all_urls>"],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"]
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ]
     }
   ],
   "background": {
