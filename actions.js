@@ -129,7 +129,9 @@ const HuskyActions = (() => {
   handlers.find = (word) => inPage((word) => { window.find(word); }, word);
   handlers.openResult = async (number) => {
     const found = await inPage(async (number) => {
-      const selector = "#search a h3";
+      const selector = location.hostname.endsWith("youtube.com")
+        ? "ytd-video-renderer a#video-title"
+        : "#search a h3";
       // Results can appear after the page has loaded, so look a few times.
       for (let tries = 0; tries < 20; tries++) {
         const links = [...document.querySelectorAll(selector)]
