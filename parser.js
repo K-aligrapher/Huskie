@@ -54,6 +54,11 @@
   rule("write (?:an )?email about (.+)", "email", (m) => m[1]);
   rule("stop listening", "stopListening");
 
+  const inNewTab = /\s+(?:in|on) (?:a )?new tab$/i;
+  const youtube = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+  const google = (q) => "https://www.google.com/search?q=" + encodeURIComponent(q);
+  rule("search youtube for (.+)", "openUrl", (m) => youtube(m[1].replace(inNewTab, "")));
+  rule("(?:search(?: for)?|find) (.+) on youtube", "openUrl", (m) => youtube(m[1]));
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
