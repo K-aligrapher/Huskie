@@ -59,6 +59,8 @@
   const google = (q) => "https://www.google.com/search?q=" + encodeURIComponent(q);
   rule("search youtube for (.+)", "openUrl", (m) => youtube(m[1].replace(inNewTab, "")));
   rule("(?:search(?: for)?|find) (.+) on youtube", "openUrl", (m) => youtube(m[1]));
+  rule("(?:search(?: google)?(?: for)?|google|look up) (.+)", "openUrl",
+    (m) => google(m[1].replace(inNewTab, "").replace(/ on google$/i, "")));
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
