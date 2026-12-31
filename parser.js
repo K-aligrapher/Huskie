@@ -60,6 +60,7 @@
   const inNewTab = /\s+(?:in|on) (?:a )?new tab$/i;
   const youtube = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
   const google = (q) => "https://www.google.com/search?q=" + encodeURIComponent(q);
+  rule("play (.+?)(?: on youtube)?", "playYoutube", (m) => m[1]);
   rule("search youtube for (.+)", "openUrl", (m) => youtube(m[1].replace(inNewTab, "")));
   rule("(?:search(?: for)?|find) (.+) on youtube", "openUrl", (m) => youtube(m[1]));
   rule("(?:search(?: google)?(?: for)?|google|look up) (.+)", "openUrl",
