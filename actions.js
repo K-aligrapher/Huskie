@@ -127,6 +127,25 @@ const HuskyActions = (() => {
     }
   }, text);
   handlers.find = (word) => inPage((word) => { window.find(word); }, word);
+  handlers.openResult = async (number) => {
+    const found = await inPage(async (number) => {
+      const selector = "#search a h3";
+      // Results can appear after the page has loaded, so look a few times.
+      for (let tries = 0; tries < 20; tries++) {
+        const links = [...document.querySelectorAll(selector)]
+          .map((el) => el.closest("a"))
+          .filter((el) => el && el.offsetParent !== null);
+        if (links[number - 1]) {
+          links[number - 1].click();
+          return true;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+      return false;
+    }, number);
+    if (!found) throw new Error("I couldn't find that result");
+    await waitForLoad((await activeTab()).id);
+  };
   handlers.click = async (label) => {
     const found = await inPage((label) => {
       const wanted = label.toLowerCase();
