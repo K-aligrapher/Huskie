@@ -1,0 +1,27 @@
+:root {
+  --bg: #0f141b;
+  --card: #18202b;
+  --line: #273344;
+  --text: #e8eef6;
+  --muted: #8b9bb0;
+  --accent: #6cc4ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  padding: 20px 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+header { text-align: center; }
+header img { width: 48px; height: 48px; }
+header h1 { font-size: 24px; letter-spacing: 1px; }
+header p, h2 { color: var(--muted); font-size: 12px; }
+
