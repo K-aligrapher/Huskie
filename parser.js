@@ -106,7 +106,15 @@
     // "open new tab and search cats" should give one tab, not a blank one plus results.
     const opensPage = (a) => a && (a.name === "openUrl" || a.name === "playYoutube");
     const isYoutubeHome = (a) => a.name === "openUrl" && a.arg === "https://youtube.com";
+    actions.forEach((a, i) => {
+      const previous = actions[i - 1];
+      if (previous && isYoutubeHome(previous) && a.name === "openUrl" && a.arg.startsWith("https://www.google.com/search?q=")) {
+        a.arg = a.arg.replace("https://www.google.com/search?q=", "https://www.youtube.com/results?search_query=");
+        previous.skip = true;
+      }
+    });
     return actions.filter((a, i) => {
+      if (a.skip) return false;
       const next = actions[i + 1];
       if (a.name === "newTab") return !opensPage(next);
       return !(isYoutubeHome(a) && next && next.name === "playYoutube");
