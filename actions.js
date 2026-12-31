@@ -1,5 +1,5 @@
 // actions.js - runs parsed actions with the Chrome APIs.
-const HuskyActions = (() => {
+const HuskieActions = (() => {
   async function activeTab() {
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     if (!tab) throw new Error("No active tab found");
@@ -106,7 +106,7 @@ const HuskyActions = (() => {
   });
   handlers.stopReading = () => inPage(() => window.speechSynthesis.cancel());
   handlers.darkMode = () => inPage(() => {
-    const id = "__husky_dark__";
+    const id = "__huskie_dark__";
     const existing = document.getElementById(id);
     if (existing) return existing.remove();
     const style = document.createElement("style");
@@ -115,7 +115,7 @@ const HuskyActions = (() => {
     document.head.appendChild(style);
   });
   handlers.readingMode = () => inPage(() => {
-    const id = "__husky_reading__";
+    const id = "__huskie_reading__";
     const existing = document.getElementById(id);
     if (existing) return existing.remove();
     const style = document.createElement("style");
@@ -250,4 +250,4 @@ const HuskyActions = (() => {
   return { run };
 })();
 
-if (typeof module !== "undefined") module.exports = HuskyActions;
+if (typeof module !== "undefined") module.exports = HuskieActions;

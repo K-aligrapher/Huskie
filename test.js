@@ -1,7 +1,7 @@
 // Run with: node test.js
 const assert = require("assert");
 const { parse } = require("./parser.js");
-const HuskyActions = require("./actions.js");
+const HuskieActions = require("./actions.js");
 const names = (text) => parse(text).map((a) => a.name);
 const first = (text) => parse(text)[0];
 const youtubeQuery = (text) => new URL(first(text).arg).searchParams.get("search_query");
@@ -43,6 +43,8 @@ assert.strictEqual(first("search for the song on YouTube").name, "incompleteYout
 assert.deepStrictEqual(names("type humsafar and press enter"), ["type", "pressEnter"]);
 assert.strictEqual(first("click the third result").arg, 3);
 assert.strictEqual(first("click sign in").name, "click");
+assert.strictEqual(first("hey husky zoom in").name, "zoom");
+assert.strictEqual(first("hey huskie zoom in").name, "zoom");
 
 async function testYoutubePlaybackMatching() {
   const clicked = [];
@@ -83,8 +85,8 @@ async function testYoutubePlaybackMatching() {
     },
   };
 
-  await HuskyActions.run({ name: "playYoutube", arg: "Kesariya" });
-  await HuskyActions.run({ name: "playYoutube", arg: "Arijit Singh songs" });
+  await HuskieActions.run({ name: "playYoutube", arg: "Kesariya" });
+  await HuskieActions.run({ name: "playYoutube", arg: "Arijit Singh songs" });
   assert.deepStrictEqual(created, [{
     url: "https://www.youtube.com/results?search_query=Kesariya",
   }, {
@@ -92,16 +94,16 @@ async function testYoutubePlaybackMatching() {
   }]);
   assert.deepStrictEqual(clicked, ["Kesariya - Brahmastra", "Kesariya - Brahmastra"]);
   await assert.rejects(
-    HuskyActions.run({ name: "unknown", text: "do something unsupported" }),
+    HuskieActions.run({ name: "unknown", text: "do something unsupported" }),
     /I don't know/
   );
   await assert.rejects(
-    HuskyActions.run({ name: "incompleteYoutubeSearch" }),
+    HuskieActions.run({ name: "incompleteYoutubeSearch" }),
     /Please tell me a song, artist, or genre/
   );
   global.document.querySelector = () => null;
   await assert.rejects(
-    HuskyActions.run({ name: "media", arg: "play" }),
+    HuskieActions.run({ name: "media", arg: "play" }),
     /There is no audio or video/
   );
 }

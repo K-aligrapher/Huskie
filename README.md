@@ -1,11 +1,11 @@
-# Husky
+# Huskie
 
 Control Chrome with your voice.
 
 ## Install
 1. Open `chrome://extensions` and turn on Developer mode.
 2. Click **Load unpacked** and pick this folder.
-3. Click the Husky icon, then the mic. Allow microphone access the first time.
+3. Click the Huskie icon, then the mic. Allow microphone access the first time.
 
 ## Test
 Run `node test.js`.
