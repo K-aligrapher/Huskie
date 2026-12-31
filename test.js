@@ -1,0 +1,6 @@
+// Run with: node test.js
+const assert = require("assert");
+const { parse } = require("./parser.js");
+const names = (text) => parse(text).map((a) => a.name);
+const first = (text) => parse(text)[0];
+
