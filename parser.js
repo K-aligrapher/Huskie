@@ -17,6 +17,8 @@
     rules.push({ re: new RegExp("^(?:" + pattern + ")$", "i"), name, getArg });
   }
 
+  rule("(?:open )?(?:a |the )?new tab|open (?:a )?tab", "newTab");
+  rule("close(?: (?:this|the|current))?(?: tab)?", "closeTab");
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
