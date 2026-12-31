@@ -31,6 +31,8 @@
 
 ## Screenshots
 
+<div align="center">
+
 <table>
 <tr>
 <td width="50%" align="center"><img src="docs/images/asleep.png" alt="Huskie asleep" width="300"><br><sub><b>Asleep:</b> tap to wake him.</sub></td>
@@ -41,6 +43,8 @@
 <td width="50%" align="center"><img src="docs/images/confused.png" alt="Huskie confused by a command" width="300"><br><sub><b>Confused:</b> when he doesn't know the trick.</sub></td>
 </tr>
 </table>
+
+</div>
 
 ## Install
 
@@ -187,12 +191,16 @@ Click reload on Huskie in <code>chrome://extensions</code>, then reopen the pane
 
 ## Contributors
 
+<div align="center">
+
 <table>
 <tr>
 <td align="center" width="180"><a href="https://github.com/K-aligrapher"><img src="https://github.com/K-aligrapher.png" width="80" alt="K-aligrapher"><br><b>K-aligrapher</b></a></td>
 <td align="center" width="180"><a href="https://github.com/jnavyabhargavi"><img src="https://github.com/jnavyabhargavi.png" width="80" alt="jnavyabhargavi"><br><b>jnavyabhargavi</b></a></td>
 </tr>
 </table>
+
+</div>
 
 ---
 
