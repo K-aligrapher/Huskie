@@ -30,6 +30,10 @@
   rule("(?:go )?forward", "forward");
   rule("open (?:the )?(bookmarks|history|settings|extensions|downloads)", "browserPage", (m) => m[1].toLowerCase());
   rule("open (?:an? )?(?:new )?incognito(?: window| tab| mode)?", "incognito");
+  rule("bookmark(?: this| the)?(?: page| tab)?", "bookmark");
+  rule("(?:take (?:a )?)?screenshot", "screenshot");
+  rule("print(?: this| the)?(?: page)?", "print");
+  rule("clear(?: the)? cache", "clearCache");
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
