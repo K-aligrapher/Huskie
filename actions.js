@@ -148,6 +148,10 @@ const HuskyActions = (() => {
     if (!found) throw new Error("I couldn't find that result");
     await waitForLoad((await activeTab()).id);
   };
+  handlers.playYoutube = async (song) => {
+    await handlers.openUrl("https://www.youtube.com/results?search_query=" + encodeURIComponent(song));
+    await handlers.openResult(1);
+  };
   handlers.click = async (label) => {
     const found = await inPage((label) => {
       const wanted = label.toLowerCase();
