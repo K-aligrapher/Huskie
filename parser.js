@@ -37,6 +37,11 @@
     return steps;
   }
 
+  function parse(text) {
+    const actions = split(text).map((step) => match(step) || { name: "unknown", text: step });
+    return actions;
+  }
+
   root.HuskyParser = { parse, clean };
   if (typeof module !== "undefined") module.exports = root.HuskyParser;
 })(typeof self !== "undefined" ? self : globalThis);
