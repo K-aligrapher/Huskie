@@ -20,6 +20,12 @@ const HuskyActions = (() => {
 
   handlers.newTab = () => chrome.tabs.create({});
   handlers.openUrl = (url) => chrome.tabs.create({ url });
+  handlers.closeTab = async () => chrome.tabs.remove((await activeTab()).id);
+  handlers.duplicateTab = async () => chrome.tabs.duplicate((await activeTab()).id);
+  handlers.pinTab = async () => {
+    const tab = await activeTab();
+    await chrome.tabs.update(tab.id, { pinned: !tab.pinned });
+  };
 
   async function run(action) {
     const handler = handlers[action.name];
