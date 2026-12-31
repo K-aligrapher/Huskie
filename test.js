@@ -9,3 +9,4 @@ assert.deepStrictEqual(names("search salt and pepper"), ["openUrl"]);
 assert.deepStrictEqual(names("search for how to close tab"), ["openUrl"]);
 assert.strictEqual(first("unmute tab").arg, false);
 assert.strictEqual(first("type Hello World").arg, "Hello World");
+assert.strictEqual(first("switch to tab two").arg, 2);
