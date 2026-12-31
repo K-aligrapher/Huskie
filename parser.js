@@ -48,6 +48,8 @@
   rule("(?:toggle )?dark mode", "darkMode");
   rule("(?:toggle )?reading mode", "readingMode");
   rule("type (.+)", "type", (m) => m[1]);
+  rule("find(?: on (?:this |the )?page)? (.+)", "find", (m) => m[1]);
+  rule("click(?: on)? (.+)", "click", (m) => m[1]);
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
