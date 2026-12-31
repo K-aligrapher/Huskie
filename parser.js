@@ -48,6 +48,28 @@
   rule("(?:toggle )?dark mode", "darkMode");
   rule("(?:toggle )?reading mode", "readingMode");
   rule("type (.+)", "type", (m) => m[1]);
+  const youtube = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+  function cleanYoutubeQuery(query) {
+    return query
+      .trim()
+      .replace(/\s+(?:in|on) (?:a )?new tab$/i, "")
+      .replace(/\s+(?:on|in) youtube$/i, "")
+      .replace(/^(["'`])([\s\S]*)\1$/, "$2")
+      .replace(/[.,!?]+$/, "")
+      .replace(/^(?:(?:the|a|this)\s+)?(?:song|track)\s+/i, "")
+      .trim();
+  }
+  function youtubeSearch(query) {
+    const cleaned = cleanYoutubeQuery(query);
+    return cleaned ? youtube(cleaned) : null;
+  }
+  rule("(?:search(?: for)?|find) (?:on|in) youtube|search(?: on youtube| youtube)?(?: for)?", "incompleteYoutubeSearch");
+  rule("(?:play|find|search)(?: the| a| this)? (?:song|track)(?: on youtube)?", "incompleteYoutubeSearch");
+  rule("(?:search|find)(?: for)? (?:(?:the|a) )?(?:song|track)(?: (?:on|in) youtube)?", "incompleteYoutubeSearch");
+  rule("search (?:on )?youtube for (.+)", "openUrl", (m) => youtubeSearch(m[1]) || "https://www.youtube.com");
+  rule("(?:search(?: for)?|find(?: me)?) (.+?) (?:on|in) youtube", "openUrl", (m) => youtubeSearch(m[1]) || "https://www.youtube.com");
+  rule("(?:search(?: for)?|find(?: me)?) (.+\\b(?:songs?|music|tracks?)\\b.*)", "openUrl",
+    (m) => youtubeSearch(m[1]) || "https://www.youtube.com");
   rule("find(?: on (?:this |the )?page)? (.+)", "find", (m) => m[1]);
   const places = { first: 1, "1st": 1, top: 1, second: 2, "2nd": 2, third: 3, "3rd": 3 };
   rule("(?:click(?: on)?|open|select|play) (?:the )?(first|1st|top|second|2nd|third|3rd) (?:link|result|video|one|song)",
@@ -59,11 +81,8 @@
   rule("stop listening", "stopListening");
 
   const inNewTab = /\s+(?:in|on) (?:a )?new tab$/i;
-  const youtube = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
   const google = (q) => "https://www.google.com/search?q=" + encodeURIComponent(q);
-  rule("play (.+?)(?: on youtube)?", "playYoutube", (m) => m[1]);
-  rule("search youtube for (.+)", "openUrl", (m) => youtube(m[1].replace(inNewTab, "")));
-  rule("(?:search(?: for)?|find) (.+) on youtube", "openUrl", (m) => youtube(m[1]));
+  rule("play (.+)", "playYoutube", (m) => cleanYoutubeQuery(m[1]));
   rule("(?:search(?: google)?(?: for)?|google|look up) (.+)", "openUrl",
     (m) => google(m[1].replace(inNewTab, "").replace(/ on google$/i, "")));
   const sites = {
@@ -109,9 +128,13 @@
     const isYoutubeHome = (a) => a.name === "openUrl" && a.arg === "https://youtube.com";
     actions.forEach((a, i) => {
       const previous = actions[i - 1];
-      if (previous && isYoutubeHome(previous) && a.name === "openUrl" && a.arg.startsWith("https://www.google.com/search?q=")) {
-        a.arg = a.arg.replace("https://www.google.com/search?q=", "https://www.youtube.com/results?search_query=");
-        previous.skip = true;
+      if (previous && isYoutubeHome(previous) && a.name === "openUrl") {
+        if (a.arg.startsWith("https://www.google.com/search?q=")) {
+          a.arg = a.arg.replace("https://www.google.com/search?q=", "https://www.youtube.com/results?search_query=");
+          previous.skip = true;
+        } else if (a.arg.startsWith("https://www.youtube.com/results?search_query=")) {
+          previous.skip = true;
+        }
       }
     });
     return actions.filter((a, i) => {

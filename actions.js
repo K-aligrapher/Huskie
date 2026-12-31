@@ -11,8 +11,9 @@ const HuskieActions = (() => {
     try {
       const [frame] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func, args });
       return frame && frame.result;
-    } catch (e) {
-      throw new Error("Chrome blocks extensions on this page. Try a normal website.");
+    } catch (error) {
+      const detail = error && error.message ? error.message : String(error);
+      throw new Error("Couldn't run this action on the current page: " + detail);
     }
   }
 
@@ -21,6 +22,7 @@ const HuskieActions = (() => {
       await new Promise((resolve) => setTimeout(resolve, 200));
       if ((await chrome.tabs.get(tabId)).status === "complete") return;
     }
+    throw new Error("The page did not finish loading in time");
   }
 
   const handlers = {};
@@ -70,19 +72,28 @@ const HuskieActions = (() => {
   };
   handlers.mute = async (muted) => chrome.tabs.update((await activeTab()).id, { muted });
   handlers.print = () => inPage(() => window.print());
-  handlers.media = (verb) => inPage((verb) => {
-    const media = document.querySelector("video, audio");
-    if (media) media[verb]();
-  }, verb);
+  handlers.media = async (verb) => {
+    const found = await inPage(async (verb) => {
+      const media = document.querySelector("video, audio");
+      if (!media) return false;
+      await media[verb]();
+      return true;
+    }, verb);
+    if (!found) throw new Error("There is no audio or video on this page");
+  };
   handlers.fullscreen = () => inPage(() => {
     if (document.fullscreenElement) document.exitFullscreen();
     else (document.querySelector("video") || document.documentElement).requestFullscreen();
   });
-  handlers.skip = (direction) => inPage((direction) => {
-    const word = direction === "next" ? "next" : "prev";
-    const button = document.querySelector(`.ytp-${word}-button, [aria-label*="${direction}" i], [title*="${direction}" i]`);
-    if (button) button.click();
-  }, direction);
+  handlers.skip = async (direction) => {
+    const found = await inPage((direction) => {
+      const word = direction === "next" ? "next" : "prev";
+      const button = document.querySelector(`.ytp-${word}-button, [aria-label*="${direction}" i], [title*="${direction}" i]`);
+      if (button) button.click();
+      return Boolean(button);
+    }, direction);
+    if (!found) throw new Error("I couldn't find a " + direction + " track control on this page");
+  };
   handlers.scroll = (where) => inPage((where) => {
     if (where === "top") window.scrollTo({ top: 0, behavior: "smooth" });
     else if (where === "bottom") window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
@@ -135,37 +146,82 @@ const HuskieActions = (() => {
   }, text).then((typed) => {
     if (typed === false) throw new Error("I couldn't find a box to type in");
   });
-  handlers.pressEnter = () => inPage(() => {
-    const el = document.activeElement;
-    const button = document.querySelector("button.ytSearchboxComponentSearchButton, #search-icon-legacy");
-    if (button) button.click();
-    else if (el && el.form) el.form.requestSubmit();
-  });
-  handlers.find = (word) => inPage((word) => { window.find(word); }, word);
-  handlers.openResult = async (number) => {
-    const found = await inPage(async (number) => {
-      const selector = location.hostname.endsWith("youtube.com")
-        ? "ytd-video-renderer a#video-title"
-        : "#search a h3";
-      // Results can appear after the page has loaded, so look a few times.
+  handlers.pressEnter = async () => {
+    const submitted = await inPage(() => {
+      const el = document.activeElement;
+      const button = document.querySelector("button.ytSearchboxComponentSearchButton, #search-icon-legacy");
+      if (button) {
+        button.click();
+        return true;
+      }
+      if (el && el.form) {
+        el.form.requestSubmit();
+        return true;
+      }
+      return false;
+    });
+    if (!submitted) throw new Error("I couldn't find a search form to submit");
+  };
+  handlers.find = async (word) => {
+    const found = await inPage((word) => window.find(word), word);
+    if (!found) throw new Error(`I couldn't find "${word}" on this page`);
+  };
+  async function clickResult(number, query) {
+    const found = await inPage(async (number, query) => {
+      const hostname = location.hostname.toLowerCase();
+      const onYoutube = hostname === "youtube.com" || hostname.endsWith(".youtube.com");
+      const selector = onYoutube ? "ytd-video-renderer a#video-title" : "#search a h3";
       for (let tries = 0; tries < 20; tries++) {
         const links = [...document.querySelectorAll(selector)]
           .map((el) => el.closest("a"))
           .filter((el) => el && el.offsetParent !== null);
-        if (links[number - 1]) {
-          links[number - 1].click();
-          return true;
+        if (links.length) {
+          let selected = links[number - 1];
+          if (onYoutube && query) {
+            const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "")
+              .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+            const ignored = new Set(["a", "an", "the", "song", "songs", "music", "track", "tracks", "play", "search", "find", "by"]);
+            const queryTokens = normalize(query).split(/\s+/).filter((token) => token && !ignored.has(token));
+            const phrase = queryTokens.join(" ");
+            let bestScore = -1;
+            for (const link of links) {
+              const renderer = link.closest("ytd-video-renderer");
+              const title = normalize((link.getAttribute("title") || "") + " " + (link.textContent || "") + " " +
+                (renderer ? renderer.innerText || renderer.textContent || "" : ""));
+              const titleTokens = new Set(title.split(/\s+/));
+              const matched = queryTokens.filter((token) => titleTokens.has(token)).length;
+              const score = phrase && (" " + title + " ").includes(" " + phrase + " ") ? 100 + matched : matched;
+              if (score > bestScore) {
+                bestScore = score;
+                selected = link;
+              }
+            }
+          }
+          if (selected) {
+            selected.click();
+            return true;
+          }
         }
+        if (!links.length) {
+          await new Promise((resolve) => setTimeout(resolve, 250));
+          continue;
+        }
+        if (tries === 19) return false;
         await new Promise((resolve) => setTimeout(resolve, 250));
       }
       return false;
-    }, number);
-    if (!found) throw new Error("I couldn't find that result");
+    }, number, query);
+    if (!found) throw new Error(number ? "I couldn't find that result" : "I couldn't find a matching YouTube video");
     await waitForLoad((await activeTab()).id);
-  };
+  }
+  handlers.openResult = (number) => clickResult(number, null);
   handlers.playYoutube = async (song) => {
+    if (!song || !song.trim()) throw new Error("Please tell me a song, artist, or genre to search for on YouTube");
     await handlers.openUrl("https://www.youtube.com/results?search_query=" + encodeURIComponent(song));
-    await handlers.openResult(1);
+    await clickResult(null, song);
+  };
+  handlers.incompleteYoutubeSearch = () => {
+    throw new Error("Please tell me a song, artist, or genre to search for on YouTube");
   };
   handlers.click = async (label) => {
     const found = await inPage((label) => {
@@ -193,3 +249,5 @@ const HuskieActions = (() => {
 
   return { run };
 })();
+
+if (typeof module !== "undefined") module.exports = HuskieActions;
