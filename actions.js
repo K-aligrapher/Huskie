@@ -106,6 +106,27 @@ const HuskyActions = (() => {
     `;
     document.head.appendChild(style);
   });
+  handlers.type = (text) => inPage((text) => {
+    const el = document.activeElement;
+    if (!el) return;
+    if (el.isContentEditable) document.execCommand("insertText", false, text);
+    else if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+      const start = el.selectionStart ?? el.value.length;
+      el.setRangeText(text, start, el.selectionEnd ?? start, "end");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  }, text);
+  handlers.find = (word) => inPage((word) => { window.find(word); }, word);
+  handlers.click = async (label) => {
+    const found = await inPage((label) => {
+      const wanted = label.toLowerCase();
+      const elements = document.querySelectorAll('button, input[type="submit"], [role="button"], a');
+      const el = [...elements].find((e) => (e.textContent || e.value || "").trim().toLowerCase().includes(wanted));
+      if (el) el.click();
+      return Boolean(el);
+    }, label);
+    if (!found) throw new Error(`Nothing called "${label}" to click`);
+  };
 
   async function run(action) {
     const handler = handlers[action.name];
