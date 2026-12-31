@@ -28,6 +28,8 @@
   rule("(?:refresh|reload)(?: this| the)?(?: page| tab)?", "reload");
   rule("(?:go )?back", "back");
   rule("(?:go )?forward", "forward");
+  rule("open (?:the )?(bookmarks|history|settings|extensions|downloads)", "browserPage", (m) => m[1].toLowerCase());
+  rule("open (?:an? )?(?:new )?incognito(?: window| tab| mode)?", "incognito");
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
