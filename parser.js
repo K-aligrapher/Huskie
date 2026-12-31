@@ -17,6 +17,15 @@
     rules.push({ re: new RegExp("^(?:" + pattern + ")$", "i"), name, getArg });
   }
 
+  function match(text) {
+    const cmd = clean(text);
+    for (const { re, name, getArg } of rules) {
+      const m = cmd.match(re);
+      if (m) return { name, arg: getArg ? getArg(m) : undefined, text: cmd };
+    }
+    return null;
+  }
+
   root.HuskyParser = { parse, clean };
   if (typeof module !== "undefined") module.exports = root.HuskyParser;
 })(typeof self !== "undefined" ? self : globalThis);
