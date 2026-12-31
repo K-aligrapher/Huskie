@@ -36,6 +36,8 @@
   rule("clear(?: the)? cache", "clearCache");
   rule("zoom (in|out)", "zoom", (m) => m[1].toLowerCase());
   rule("reset zoom", "zoom", () => "reset");
+  rule("mute(?: this| the)?(?: tab)?", "mute", () => true);
+  rule("unmute(?: this| the)?(?: tab)?", "mute", () => false);
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
