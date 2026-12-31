@@ -18,6 +18,8 @@ const HuskyActions = (() => {
 
   const handlers = {};
 
+  handlers.newTab = () => chrome.tabs.create({});
+  handlers.openUrl = (url) => chrome.tabs.create({ url });
 
   async function run(action) {
     const handler = handlers[action.name];
