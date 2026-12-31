@@ -41,6 +41,8 @@
   rule("(play|pause)(?: the)?(?: video| music)?", "media", (m) => m[1].toLowerCase());
   rule("(?:toggle |enter |exit |go )?full ?screen", "fullscreen");
   rule("(next|previous|prev) (?:track|video|song)", "skip", (m) => (m[1].toLowerCase() === "next" ? "next" : "previous"));
+  rule("scroll (down|up)", "scroll", (m) => m[1].toLowerCase());
+  rule("scroll to (?:the )?(top|bottom)", "scroll", (m) => m[1].toLowerCase());
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
