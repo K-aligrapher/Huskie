@@ -34,6 +34,8 @@
   rule("(?:take (?:a )?)?screenshot", "screenshot");
   rule("print(?: this| the)?(?: page)?", "print");
   rule("clear(?: the)? cache", "clearCache");
+  rule("zoom (in|out)", "zoom", (m) => m[1].toLowerCase());
+  rule("reset zoom", "zoom", () => "reset");
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
