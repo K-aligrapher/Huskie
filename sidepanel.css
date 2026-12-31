@@ -25,3 +25,30 @@ header img { width: 48px; height: 48px; }
 header h1 { font-size: 24px; letter-spacing: 1px; }
 header p, h2 { color: var(--muted); font-size: 12px; }
 
+#mic {
+  align-self: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--card);
+  font-size: 36px;
+  cursor: pointer;
+}
+
+#mic:hover { background: var(--line); }
+
+#mic[aria-pressed="true"] {
+  background: var(--accent);
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(108, 196, 255, 0.6); }
+  100% { box-shadow: 0 0 0 20px rgba(108, 196, 255, 0); }
+}
+
+#status, #transcript { text-align: center; }
+#transcript { min-height: 21px; color: var(--muted); font-style: italic; }
+.error { color: #ff8a8a; }
+
