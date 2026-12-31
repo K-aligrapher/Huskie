@@ -61,6 +61,22 @@
   rule("(?:search(?: for)?|find) (.+) on youtube", "openUrl", (m) => youtube(m[1]));
   rule("(?:search(?: google)?(?: for)?|google|look up) (.+)", "openUrl",
     (m) => google(m[1].replace(inNewTab, "").replace(/ on google$/i, "")));
+  const sites = {
+    youtube: "youtube.com", google: "google.com", gmail: "mail.google.com", github: "github.com",
+    whatsapp: "web.whatsapp.com", instagram: "instagram.com", facebook: "facebook.com",
+    twitter: "x.com", linkedin: "linkedin.com", reddit: "reddit.com", amazon: "amazon.com",
+    netflix: "netflix.com", spotify: "open.spotify.com", wikipedia: "wikipedia.org",
+  };
+  function toUrl(target) {
+    const name = target.replace(inNewTab, "").trim();
+    const key = name.toLowerCase().replace(/\s+/g, "");
+    if (Object.prototype.hasOwnProperty.call(sites, key)) return "https://" + sites[key];
+    if (/^https?:\/\//i.test(name)) return name;
+    if (/^\S+\.[a-z]{2,}(\/\S*)?$/i.test(name)) return "https://" + name;
+    return google(name);
+  }
+  rule("(?:open|go to|visit|launch) (.+)", "openUrl", (m) => toUrl(m[1]));
+
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
