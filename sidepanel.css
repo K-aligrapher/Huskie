@@ -66,3 +66,7 @@ input, form button {
 input { flex: 1; min-width: 0; }
 form button { cursor: pointer; border-color: var(--accent); }
 
+#history { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+#history li { padding: 8px 10px; border-radius: 8px; background: var(--card); border-left: 3px solid var(--accent); overflow-wrap: anywhere; }
+#history li.failed { border-left-color: #ff8a8a; }
+

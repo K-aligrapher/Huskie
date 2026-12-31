@@ -73,6 +73,11 @@ async function execute(text) {
 }
 
 function remember(text, failed) {
+  const item = document.createElement("li");
+  item.textContent = text;
+  if (failed) item.className = "failed";
+  $("history").prepend(item);
+  while ($("history").children.length > 5) $("history").lastChild.remove();
 }
 
 $("mic").onclick = () => (listening ? stop() : start());
