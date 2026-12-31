@@ -70,3 +70,6 @@ form button { cursor: pointer; border-color: var(--accent); }
 #history li { padding: 8px 10px; border-radius: 8px; background: var(--card); border-left: 3px solid var(--accent); overflow-wrap: anywhere; }
 #history li.failed { border-left-color: #ff8a8a; }
 
+details { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+summary { cursor: pointer; }
+details ul { margin: 8px 0 0 18px; color: var(--muted); }
