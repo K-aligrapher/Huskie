@@ -50,3 +50,29 @@ function start() {
   setStatus("Listening...");
 }
 
+let queue = Promise.resolve();
+
+function enqueue(text) {
+  queue = queue.then(() => execute(text));
+}
+
+async function execute(text) {
+  const actions = HuskyParser.parse(text);
+  try {
+    for (const [i, action] of actions.entries()) {
+      if (i) await new Promise((resolve) => setTimeout(resolve, 800));
+      if (action.name === "stopListening") stop();
+      else await HuskyActions.run(action);
+    }
+    setStatus("Done: " + text);
+    remember(text, false);
+  } catch (error) {
+    setStatus(error.message, true);
+    remember(text, true);
+  }
+}
+
+function remember(text, failed) {
+}
+
+$("mic").onclick = () => (listening ? stop() : start());
