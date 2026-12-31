@@ -16,14 +16,24 @@ function setListening(on) {
 }
 
 function stop() {
+  try {
+    if (recognition && listening) recognition.stop();
+  } catch (error) {
+    setListening(false);
+    setStatus("Couldn't stop listening: " + error.message, true);
+    return;
+  }
   setListening(false);
-  if (recognition) recognition.stop();
   setStatus("Stopped. Tap the mic to start again.");
 }
 
 function start() {
   if (!Recognition) return setStatus("Speech recognition is not supported here", true);
-  recognition = new Recognition();
+  try {
+    recognition = new Recognition();
+  } catch (error) {
+    return setStatus("Couldn't start speech recognition: " + error.message, true);
+  }
   recognition.continuous = true;
   recognition.interimResults = true;
   recognition.lang = "en-US";
@@ -39,17 +49,31 @@ function start() {
     if (event.error === "no-speech" || event.error === "aborted") return;
     setListening(false);
     if (event.error === "not-allowed") {
-      chrome.tabs.create({ url: chrome.runtime.getURL("permission.html") });
+      chrome.tabs.create({ url: chrome.runtime.getURL("permission.html") })
+        .catch((error) => setStatus("Couldn't open microphone settings: " + error.message, true));
       return setStatus("Allow the microphone in the new tab, then tap the mic", true);
     }
     setStatus("Microphone error: " + event.error, true);
   };
   recognition.onend = () => {
     // Chrome ends recognition after silence, so restart while we should be listening.
-    if (listening) setTimeout(() => listening && recognition.start(), 300);
+    if (listening) setTimeout(() => {
+      if (!listening) return;
+      try {
+        recognition.start();
+      } catch (error) {
+        setListening(false);
+        setStatus("Couldn't restart speech recognition: " + error.message, true);
+      }
+    }, 300);
   };
 
-  recognition.start();
+  try {
+    recognition.start();
+  } catch (error) {
+    setListening(false);
+    return setStatus("Couldn't start speech recognition: " + error.message, true);
+  }
   setListening(true);
   setStatus("Listening...");
 }
@@ -61,8 +85,8 @@ function enqueue(text) {
 }
 
 async function execute(text) {
-  const actions = HuskyParser.parse(text);
   try {
+    const actions = HuskyParser.parse(text);
     for (const [i, action] of actions.entries()) {
       if (i) await new Promise((resolve) => setTimeout(resolve, 800));
       if (action.name === "stopListening") stop();
@@ -71,7 +95,7 @@ async function execute(text) {
     setStatus("Done: " + text);
     remember(text, false);
   } catch (error) {
-    setStatus(error.message, true);
+    setStatus(error && error.message ? error.message : String(error), true);
     remember(text, true);
   }
 }
