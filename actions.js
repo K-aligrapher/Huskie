@@ -127,6 +127,13 @@ const HuskyActions = (() => {
     }, label);
     if (!found) throw new Error(`Nothing called "${label}" to click`);
   };
+  handlers.translate = async (lang) => {
+    const codes = { spanish: "es", french: "fr", german: "de", italian: "it", portuguese: "pt", russian: "ru", japanese: "ja", chinese: "zh", korean: "ko", hindi: "hi", arabic: "ar", kannada: "kn", tamil: "ta", telugu: "te" };
+    const tab = await activeTab();
+    const url = `https://translate.google.com/translate?sl=auto&tl=${codes[lang] || lang}&u=${encodeURIComponent(tab.url)}`;
+    await chrome.tabs.create({ url });
+  };
+  handlers.email = (topic) => chrome.tabs.create({ url: `https://mail.google.com/mail/?view=cm&fs=1&body=${encodeURIComponent(topic)}` });
 
   async function run(action) {
     const handler = handlers[action.name];
