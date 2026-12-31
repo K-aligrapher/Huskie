@@ -16,6 +16,13 @@ const HuskyActions = (() => {
     }
   }
 
+  async function waitForLoad(tabId) {
+    for (let i = 0; i < 50; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      if ((await chrome.tabs.get(tabId)).status === "complete") return;
+    }
+  }
+
   const handlers = {};
 
   handlers.newTab = () => chrome.tabs.create({});
