@@ -4,3 +4,4 @@ const { parse } = require("./parser.js");
 const names = (text) => parse(text).map((a) => a.name);
 const first = (text) => parse(text)[0];
 
+assert.deepStrictEqual(names("open new tab and search cats"), ["openUrl"]);
