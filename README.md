@@ -7,6 +7,9 @@ Control Chrome with your voice.
 2. Click **Load unpacked** and pick this folder.
 3. Click the Husky icon, then the mic. Allow microphone access the first time.
 
+## Test
+Run `node test.js`.
+
 ## Try
 - "open new tab and search cats"
 - "search lofi on youtube"
