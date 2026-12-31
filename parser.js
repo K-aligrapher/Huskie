@@ -50,6 +50,8 @@
   rule("type (.+)", "type", (m) => m[1]);
   rule("find(?: on (?:this |the )?page)? (.+)", "find", (m) => m[1]);
   rule("click(?: on)? (.+)", "click", (m) => m[1]);
+  rule("translate(?: this)?(?: page)? (?:in)?to (\\w+)", "translate", (m) => m[1].toLowerCase());
+  rule("write (?:an )?email about (.+)", "email", (m) => m[1]);
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
