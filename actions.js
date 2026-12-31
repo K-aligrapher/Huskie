@@ -135,6 +135,12 @@ const HuskyActions = (() => {
   }, text).then((typed) => {
     if (typed === false) throw new Error("I couldn't find a box to type in");
   });
+  handlers.pressEnter = () => inPage(() => {
+    const el = document.activeElement;
+    const button = document.querySelector("button.ytSearchboxComponentSearchButton, #search-icon-legacy");
+    if (button) button.click();
+    else if (el && el.form) el.form.requestSubmit();
+  });
   handlers.find = (word) => inPage((word) => { window.find(word); }, word);
   handlers.openResult = async (number) => {
     const found = await inPage(async (number) => {
