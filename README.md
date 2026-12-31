@@ -1,0 +1,16 @@
+# Husky
+
+Control Chrome with your voice.
+
+## Install
+1. Open `chrome://extensions` and turn on Developer mode.
+2. Click **Load unpacked** and pick this folder.
+3. Click the Husky icon, then the mic. Allow microphone access the first time.
+
+## Try
+- "open new tab and search cats"
+- "search lofi on youtube"
+- "close tab and go back"
+- "switch to tab two"
+
+Chrome does not let extensions act inside its own pages, such as `chrome://settings` or the blank new tab.
