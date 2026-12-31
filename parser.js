@@ -43,6 +43,10 @@
   rule("(next|previous|prev) (?:track|video|song)", "skip", (m) => (m[1].toLowerCase() === "next" ? "next" : "previous"));
   rule("scroll (down|up)", "scroll", (m) => m[1].toLowerCase());
   rule("scroll to (?:the )?(top|bottom)", "scroll", (m) => m[1].toLowerCase());
+  rule("read(?: this| the)?(?: page)?(?: aloud| out loud)", "readAloud");
+  rule("stop reading", "stopReading");
+  rule("(?:toggle )?dark mode", "darkMode");
+  rule("(?:toggle )?reading mode", "readingMode");
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
