@@ -38,6 +38,9 @@
   rule("reset zoom", "zoom", () => "reset");
   rule("mute(?: this| the)?(?: tab)?", "mute", () => true);
   rule("unmute(?: this| the)?(?: tab)?", "mute", () => false);
+  rule("(play|pause)(?: the)?(?: video| music)?", "media", (m) => m[1].toLowerCase());
+  rule("(?:toggle |enter |exit |go )?full ?screen", "fullscreen");
+  rule("(next|previous|prev) (?:track|video|song)", "skip", (m) => (m[1].toLowerCase() === "next" ? "next" : "previous"));
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
