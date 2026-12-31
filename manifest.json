@@ -5,42 +5,33 @@
   "description": "Control Chrome with your voice",
   "permissions": [
     "tabs",
-    "activeTab",
     "scripting",
-    "storage",
     "bookmarks",
-    "history",
-    "downloads",
+    "sessions",
     "browsingData",
-    "sessions"
+    "sidePanel"
   ],
   "host_permissions": [
     "<all_urls>"
-  ],
-  "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "content.js"
-      ]
-    }
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_popup": "popup.html",
     "default_icon": {
       "16": "icon.png",
       "48": "icon.png",
       "128": "icon.png"
-    }
+    },
+    "default_title": "Open Husky"
   },
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
     "128": "icon.png"
+  },
+  "minimum_chrome_version": "116",
+  "side_panel": {
+    "default_path": "sidepanel.html"
   }
 }
