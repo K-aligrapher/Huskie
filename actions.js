@@ -52,6 +52,13 @@ const HuskyActions = (() => {
     await chrome.tabs.create({ url });
   };
   handlers.clearCache = () => chrome.browsingData.remove({ since: Date.now() - 24 * 60 * 60 * 1000 }, { cache: true });
+  handlers.zoom = async (direction) => {
+    const tab = await activeTab();
+    const zoom = await chrome.tabs.getZoom(tab.id);
+    const next = direction === "in" ? Math.min(zoom + 0.25, 3) : direction === "out" ? Math.max(zoom - 0.25, 0.25) : 1;
+    await chrome.tabs.setZoom(tab.id, next);
+  };
+  handlers.mute = async (muted) => chrome.tabs.update((await activeTab()).id, { muted });
 
   async function run(action) {
     const handler = handlers[action.name];
