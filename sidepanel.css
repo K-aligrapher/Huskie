@@ -52,3 +52,17 @@ header p, h2 { color: var(--muted); font-size: 12px; }
 #transcript { min-height: 21px; color: var(--muted); font-style: italic; }
 .error { color: #ff8a8a; }
 
+form { display: flex; gap: 8px; }
+
+input, form button {
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+input { flex: 1; min-width: 0; }
+form button { cursor: pointer; border-color: var(--accent); }
+

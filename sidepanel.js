@@ -76,3 +76,9 @@ function remember(text, failed) {
 }
 
 $("mic").onclick = () => (listening ? stop() : start());
+$("form").onsubmit = (event) => {
+  event.preventDefault();
+  const text = $("input").value.trim();
+  if (text) enqueue(text);
+  $("input").value = "";
+};
