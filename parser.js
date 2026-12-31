@@ -23,6 +23,8 @@
   rule("(?:pin|unpin)(?: this| the)? tab", "pinTab");
   rule("move(?: this| the)? tab (?:to the )?(left|right)", "moveTab", (m) => m[1].toLowerCase());
   rule("(?:reopen|restore)(?: the)?(?: last)?(?: closed)? tab", "reopenTab");
+  const numbers = { one: 1, two: 2, to: 2, too: 2, three: 3, four: 4, for: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+  rule("(?:switch|go) to tab (?:number )?(\\d+|[a-z]+)", "switchTab", (m) => numbers[m[1].toLowerCase()] || Number(m[1]));
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
