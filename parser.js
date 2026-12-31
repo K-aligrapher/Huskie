@@ -19,6 +19,10 @@
 
   rule("(?:open )?(?:a |the )?new tab|open (?:a )?tab", "newTab");
   rule("close(?: (?:this|the|current))?(?: tab)?", "closeTab");
+  rule("duplicate(?: this| the)? tab", "duplicateTab");
+  rule("(?:pin|unpin)(?: this| the)? tab", "pinTab");
+  rule("move(?: this| the)? tab (?:to the )?(left|right)", "moveTab", (m) => m[1].toLowerCase());
+  rule("(?:reopen|restore)(?: the)?(?: last)?(?: closed)? tab", "reopenTab");
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
