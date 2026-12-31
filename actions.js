@@ -73,6 +73,17 @@ const HuskyActions = (() => {
     const button = document.querySelector(`.ytp-${word}-button, [aria-label*="${direction}" i], [title*="${direction}" i]`);
     if (button) button.click();
   }, direction);
+  handlers.scroll = (where) => inPage((where) => {
+    if (where === "top") window.scrollTo({ top: 0, behavior: "smooth" });
+    else if (where === "bottom") window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    else window.scrollBy({ top: where === "down" ? 500 : -500, behavior: "smooth" });
+  }, where);
+  handlers.readAloud = () => inPage(() => {
+    const speech = new SpeechSynthesisUtterance(document.body.innerText.slice(0, 3000));
+    speech.rate = 0.9;
+    window.speechSynthesis.speak(speech);
+  });
+  handlers.stopReading = () => inPage(() => window.speechSynthesis.cancel());
 
   async function run(action) {
     const handler = handlers[action.name];
