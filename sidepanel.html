@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Husky</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="">
+    <h1>Husky</h1>
+    <p>Your voice, your browser</p>
+  </header>
+
+  <button id="mic" type="button" aria-pressed="false" aria-label="Start listening">🎤</button>
+  <p id="status" role="status">Tap the mic and speak</p>
+  <p id="transcript"></p>
+
+  <script src="parser.js"></script>
+  <script src="actions.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
