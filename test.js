@@ -14,3 +14,4 @@ assert.deepStrictEqual(names("close tab and go back"), ["closeTab", "back"]);
 assert.strictEqual(first("open youtube").arg, "https://youtube.com");
 assert.deepStrictEqual(names("search for Harry Potter Wikipedia and click on the first link"), ["openUrl", "openResult"]);
 assert.strictEqual(first("open the second video").arg, 2);
+assert.deepStrictEqual(names("open youtube and play humsafar song"), ["openUrl", "playYoutube"]);
