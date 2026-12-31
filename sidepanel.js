@@ -38,6 +38,10 @@ function start() {
   recognition.onerror = (event) => {
     if (event.error === "no-speech" || event.error === "aborted") return;
     setListening(false);
+    if (event.error === "not-allowed") {
+      chrome.tabs.create({ url: chrome.runtime.getURL("permission.html") });
+      return setStatus("Allow the microphone in the new tab, then tap the mic", true);
+    }
     setStatus("Microphone error: " + event.error, true);
   };
   recognition.onend = () => {
