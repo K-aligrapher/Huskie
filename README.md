@@ -13,5 +13,6 @@ Control Chrome with your voice.
 - "close tab and go back"
 - "switch to tab two"
 - "search Harry Potter Wikipedia and click the first link"
+- "open youtube and play humsafar song"
 
 Chrome does not let extensions act inside its own pages, such as `chrome://settings` or the blank new tab.
