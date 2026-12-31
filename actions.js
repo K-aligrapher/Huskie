@@ -41,6 +41,8 @@ const HuskyActions = (() => {
   handlers.reload = async () => chrome.tabs.reload((await activeTab()).id);
   handlers.back = async () => chrome.tabs.goBack((await activeTab()).id);
   handlers.forward = async () => chrome.tabs.goForward((await activeTab()).id);
+  handlers.browserPage = (page) => chrome.tabs.create({ url: `chrome://${page}/` });
+  handlers.incognito = () => chrome.windows.create({ incognito: true });
 
   async function run(action) {
     const handler = handlers[action.name];
