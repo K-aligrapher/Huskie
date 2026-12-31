@@ -47,6 +47,7 @@
   rule("stop reading", "stopReading");
   rule("(?:toggle )?dark mode", "darkMode");
   rule("(?:toggle )?reading mode", "readingMode");
+  rule("type (.+)", "type", (m) => m[1]);
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
