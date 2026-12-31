@@ -43,6 +43,15 @@ const HuskyActions = (() => {
   handlers.forward = async () => chrome.tabs.goForward((await activeTab()).id);
   handlers.browserPage = (page) => chrome.tabs.create({ url: `chrome://${page}/` });
   handlers.incognito = () => chrome.windows.create({ incognito: true });
+  handlers.bookmark = async () => {
+    const tab = await activeTab();
+    await chrome.bookmarks.create({ title: tab.title, url: tab.url });
+  };
+  handlers.screenshot = async () => {
+    const url = await chrome.tabs.captureVisibleTab({ format: "png" });
+    await chrome.tabs.create({ url });
+  };
+  handlers.clearCache = () => chrome.browsingData.remove({ since: Date.now() - 24 * 60 * 60 * 1000 }, { cache: true });
 
   async function run(action) {
     const handler = handlers[action.name];
