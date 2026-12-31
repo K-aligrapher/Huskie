@@ -39,7 +39,8 @@
 
   function parse(text) {
     const actions = split(text).map((step) => match(step) || { name: "unknown", text: step });
-    return actions;
+    // "open new tab and search cats" should give one tab, not a blank one plus results.
+    return actions.filter((a, i) => !(a.name === "newTab" && actions[i + 1] && actions[i + 1].name === "openUrl"));
   }
 
   root.HuskyParser = { parse, clean };
