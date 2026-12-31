@@ -26,6 +26,18 @@ const HuskyActions = (() => {
     const tab = await activeTab();
     await chrome.tabs.update(tab.id, { pinned: !tab.pinned });
   };
+  handlers.moveTab = async (side) => {
+    const tab = await activeTab();
+    const index = Math.max(0, tab.index + (side === "left" ? -1 : 1));
+    await chrome.tabs.move(tab.id, { index });
+  };
+  handlers.reopenTab = () => chrome.sessions.restore();
+  handlers.switchTab = async (number) => {
+    const tabs = await chrome.tabs.query({ lastFocusedWindow: true });
+    const tab = tabs[number - 1];
+    if (!tab) throw new Error("Tab " + (number || "?") + " not found");
+    await chrome.tabs.update(tab.id, { active: true });
+  };
 
   async function run(action) {
     const handler = handlers[action.name];
