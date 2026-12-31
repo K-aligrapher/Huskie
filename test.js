@@ -17,3 +17,4 @@ assert.strictEqual(first("open the second video").arg, 2);
 assert.deepStrictEqual(names("play video"), ["media"]);
 assert.deepStrictEqual(names("open youtube and play humsafar song"), ["playYoutube"]);
 assert.ok(first("open youtube and search lofi").arg.includes("youtube.com/results?search_query=lofi"));
+assert.deepStrictEqual(names("type humsafar and press enter"), ["type", "pressEnter"]);
