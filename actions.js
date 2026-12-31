@@ -117,8 +117,14 @@ const HuskyActions = (() => {
     document.head.appendChild(style);
   });
   handlers.type = (text) => inPage((text) => {
-    const el = document.activeElement;
-    if (!el) return;
+    let el = document.activeElement;
+    const editable = el && (el.isContentEditable || el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+    if (!editable) {
+      const boxes = document.querySelectorAll('input[name="search_query"], input[name="q"], textarea[name="q"], input[type="search"], [role="searchbox"], input[type="text"]');
+      el = [...boxes].find((box) => box.offsetParent !== null);
+      if (!el) return false;
+      el.focus();
+    }
     if (el.isContentEditable) document.execCommand("insertText", false, text);
     else if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
       const start = el.selectionStart ?? el.value.length;
