@@ -26,6 +26,17 @@
     return null;
   }
 
+  // Split only where a real command follows, so "salt and pepper" stays whole.
+  function split(text) {
+    const parts = clean(text).split(/(\s+(?:and then|then|and)\s+)/i);
+    const steps = [parts[0]];
+    for (let i = 1; i < parts.length; i += 2) {
+      if (match(parts[i + 1])) steps.push(parts[i + 1]);
+      else steps[steps.length - 1] += parts[i] + parts[i + 1];
+    }
+    return steps;
+  }
+
   root.HuskyParser = { parse, clean };
   if (typeof module !== "undefined") module.exports = root.HuskyParser;
 })(typeof self !== "undefined" ? self : globalThis);
