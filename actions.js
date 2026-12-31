@@ -59,6 +59,20 @@ const HuskyActions = (() => {
     await chrome.tabs.setZoom(tab.id, next);
   };
   handlers.mute = async (muted) => chrome.tabs.update((await activeTab()).id, { muted });
+  handlers.print = () => inPage(() => window.print());
+  handlers.media = (verb) => inPage((verb) => {
+    const media = document.querySelector("video, audio");
+    if (media) media[verb]();
+  }, verb);
+  handlers.fullscreen = () => inPage(() => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else (document.querySelector("video") || document.documentElement).requestFullscreen();
+  });
+  handlers.skip = (direction) => inPage((direction) => {
+    const word = direction === "next" ? "next" : "prev";
+    const button = document.querySelector(`.ytp-${word}-button, [aria-label*="${direction}" i], [title*="${direction}" i]`);
+    if (button) button.click();
+  }, direction);
 
   async function run(action) {
     const handler = handlers[action.name];
