@@ -4,6 +4,19 @@ const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null;
 let listening = false;
 
+let treats = Number(localStorage.getItem("treats")) || 0;
+let moodTimer = null;
+$("treats").textContent = treats;
+
+// The dog's face shows what is going on; reactions fade back to listening or napping.
+function setMood(mood) {
+  clearTimeout(moodTimer);
+  document.body.dataset.mood = mood;
+  if (mood === "happy" || mood === "confused") {
+    moodTimer = setTimeout(() => setMood(listening ? "listen" : "sleep"), 2500);
+  }
+}
+
 function setStatus(text, isError = false) {
   $("status").textContent = text;
   $("status").classList.toggle("error", isError);
@@ -13,12 +26,13 @@ function setListening(on) {
   listening = on;
   $("mic").setAttribute("aria-pressed", String(on));
   $("mic").setAttribute("aria-label", on ? "Stop listening" : "Start listening");
+  setMood(on ? "listen" : "sleep");
 }
 
 function stop() {
   setListening(false);
   if (recognition) recognition.stop();
-  setStatus("Stopped. Tap the mic to start again.");
+  setStatus("Nap time. Tap me to wake up");
 }
 
 function start() {
@@ -40,7 +54,7 @@ function start() {
     setListening(false);
     if (event.error === "not-allowed") {
       chrome.tabs.create({ url: chrome.runtime.getURL("permission.html") });
-      return setStatus("Allow the microphone in the new tab, then tap the mic", true);
+      return setStatus("Allow the microphone in the new tab, then tap the huskie", true);
     }
     setStatus("Microphone error: " + event.error, true);
   };
@@ -51,7 +65,7 @@ function start() {
 
   recognition.start();
   setListening(true);
-  setStatus("Listening...");
+  setStatus("I'm all ears!");
 }
 
 let queue = Promise.resolve();
@@ -61,17 +75,21 @@ function enqueue(text) {
 }
 
 async function execute(text) {
-  const actions = HuskyParser.parse(text);
+  const actions = HuskieParser.parse(text);
   try {
     for (const [i, action] of actions.entries()) {
       if (i) await new Promise((resolve) => setTimeout(resolve, 800));
       if (action.name === "stopListening") stop();
-      else await HuskyActions.run(action);
+      else await HuskieActions.run(action);
     }
-    setStatus("Done: " + text);
+    setStatus("Woof! Done: " + text);
+    setMood("happy");
+    localStorage.setItem("treats", ++treats);
+    $("treats").textContent = treats;
     remember(text, false);
   } catch (error) {
     setStatus(error.message, true);
+    setMood("confused");
     remember(text, true);
   }
 }
@@ -91,3 +109,4 @@ $("form").onsubmit = (event) => {
   if (text) enqueue(text);
   $("input").value = "";
 };
+for (const chip of document.querySelectorAll(".chips button")) chip.onclick = () => enqueue(chip.dataset.say);

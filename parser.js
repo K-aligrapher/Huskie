@@ -6,7 +6,7 @@
     return text
       .trim()
       .replace(/[.,!?]+$/, "")
-      .replace(/^(?:(?:hey|ok|okay)\s+)?husky[,\s]+/i, "")
+      .replace(/^(?:(?:hey|ok|okay)\s+)?husk(?:y|ie)[,\s]+/i, "")
       .replace(/^(?:can you|could you|please)\s+/i, "")
       .replace(/\s+please$/i, "")
       .trim();
@@ -122,6 +122,6 @@
     });
   }
 
-  root.HuskyParser = { parse, clean };
-  if (typeof module !== "undefined") module.exports = root.HuskyParser;
+  root.HuskieParser = { parse, clean };
+  if (typeof module !== "undefined") module.exports = root.HuskieParser;
 })(typeof self !== "undefined" ? self : globalThis);

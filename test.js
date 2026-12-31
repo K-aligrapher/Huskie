@@ -20,3 +20,5 @@ assert.ok(first("open youtube and search lofi").arg.includes("youtube.com/result
 assert.deepStrictEqual(names("type humsafar and press enter"), ["type", "pressEnter"]);
 assert.strictEqual(first("click the third result").arg, 3);
 assert.strictEqual(first("click sign in").name, "click");
+assert.strictEqual(first("hey husky zoom in").name, "zoom");
+assert.strictEqual(first("hey huskie zoom in").name, "zoom");

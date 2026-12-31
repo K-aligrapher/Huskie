@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Husky",
-  "version": "2.1",
+  "name": "Huskie",
+  "version": "2.2",
   "description": "Control Chrome with your voice",
   "permissions": [
     "tabs",
@@ -19,16 +19,18 @@
   },
   "action": {
     "default_icon": {
-      "16": "icon.png",
-      "48": "icon.png",
-      "128": "icon.png"
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
     },
-    "default_title": "Open Husky"
+    "default_title": "Open Huskie"
   },
   "icons": {
-    "16": "icon.png",
-    "48": "icon.png",
-    "128": "icon.png"
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "minimum_chrome_version": "116",
   "side_panel": {
