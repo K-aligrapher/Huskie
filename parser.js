@@ -52,6 +52,7 @@
   const places = { first: 1, "1st": 1, top: 1, second: 2, "2nd": 2, third: 3, "3rd": 3 };
   rule("(?:click(?: on)?|open|select|play) (?:the )?(first|1st|top|second|2nd|third|3rd) (?:link|result|video|one|song)",
     "openResult", (m) => places[m[1].toLowerCase()]);
+  rule("(?:press |hit )?enter|submit", "pressEnter");
   rule("click(?: on)? (.+)", "click", (m) => m[1]);
   rule("translate(?: this)?(?: page)? (?:in)?to (\\w+)", "translate", (m) => m[1].toLowerCase());
   rule("write (?:an )?email about (.+)", "email", (m) => m[1]);
