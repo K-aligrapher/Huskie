@@ -52,6 +52,8 @@
   rule("click(?: on)? (.+)", "click", (m) => m[1]);
   rule("translate(?: this)?(?: page)? (?:in)?to (\\w+)", "translate", (m) => m[1].toLowerCase());
   rule("write (?:an )?email about (.+)", "email", (m) => m[1]);
+  rule("stop listening", "stopListening");
+
   function match(text) {
     const cmd = clean(text);
     for (const { re, name, getArg } of rules) {
