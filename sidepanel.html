@@ -2,44 +2,89 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Husky</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huskie</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
-<body>
+<body data-mood="sleep">
   <header>
-    <img src="icon.png" alt="">
-    <h1>Husky</h1>
-    <p>Your voice, your browser</p>
+    <h1>huskie</h1>
+    <p>the browser dog that does tricks</p>
   </header>
 
-  <button id="mic" type="button" aria-pressed="false" aria-label="Start listening">🎤</button>
-  <p id="status" role="status">Tap the mic and speak</p>
-  <p id="transcript"></p>
+  <section class="den">
+    <p id="status" class="bubble" role="status">Zzz… tap me to wake up</p>
+    <button id="mic" type="button" aria-pressed="false" aria-label="Start listening">
+      <svg viewBox="0 0 240 222" aria-hidden="true">
+        <g class="ear left">
+          <path class="coat edge" d="M46 108 C36 76 38 40 50 18 Q55 10 63 16 C84 30 100 48 108 66 Z"/>
+          <path class="inner" d="M57 90 C52 68 53 48 58 34 C72 45 84 56 91 68 Z"/>
+        </g>
+        <g class="ear right">
+          <path class="coat edge" d="M194 108 C204 76 202 40 190 18 Q185 10 177 16 C156 30 140 48 132 66 Z"/>
+          <path class="inner" d="M183 90 C188 68 187 48 182 34 C168 45 156 56 149 68 Z"/>
+        </g>
+        <path class="coat edge" d="M120 48 C76 48 46 76 42 118 C40 134 32 144 20 152 L40 156 L28 174 L52 172 C64 198 90 214 120 214 C150 214 176 198 188 172 L212 174 L200 156 L220 152 C208 144 200 134 198 118 C194 76 164 48 120 48 Z"/>
+        <path class="white" d="M120 98 C116 82 108 74 96 75 C74 76 62 98 63 120 C50 134 44 148 42 156 L52 155 L46 167 L61 164 C71 191 94 206 120 206 C146 206 169 191 179 164 L194 167 L188 155 L198 156 C196 148 190 134 177 120 C178 98 166 76 144 75 C132 74 124 82 120 98 Z"/>
+        <path class="white" d="M114 52 Q120 50 126 52 L122 96 Q120 101 118 96 Z"/>
+        <ellipse class="white" cx="89" cy="90" rx="11" ry="7" transform="rotate(-18 89 90)"/>
+        <ellipse class="white" cx="151" cy="90" rx="11" ry="7" transform="rotate(18 151 90)"/>
+        <g class="awake">
+          <circle class="eye" cx="90" cy="117" r="12"/><circle class="eye" cx="150" cy="117" r="12"/>
+          <circle class="ink" cx="90" cy="118" r="7"/><circle class="ink" cx="150" cy="118" r="7"/>
+          <circle class="shine" cx="94" cy="113" r="3.8"/><circle class="shine" cx="154" cy="113" r="3.8"/>
+          <circle class="shine" cx="87" cy="122" r="1.6"/><circle class="shine" cx="147" cy="122" r="1.6"/>
+        </g>
+        <g class="asleep line"><path d="M76 118 Q89 130 103 118"/><path d="M137 118 Q151 130 164 118"/></g>
+        <path class="tongue" d="M108 172 h24 v10 a12 13 0 0 1 -24 0 Z M120 174 v12"/>
+        <path class="ink" d="M103 144 Q120 135 137 144 Q137 154 127 160 Q120 165 113 160 Q103 154 103 144 Z"/>
+        <ellipse class="shine" cx="112" cy="145" rx="5" ry="2.5"/>
+        <path class="line" d="M120 163 v9 M99 168 Q108 180 120 172 Q132 180 141 168"/>
+      </svg>
+      <span class="zzz" aria-hidden="true">z z z</span>
+    </button>
+    <p id="transcript"></p>
+    <p class="tag">🦴 <b id="treats">0</b> treats earned</p>
+  </section>
 
-  <form id="form">
-    <input id="input" placeholder="Or type a command" autocomplete="off">
-    <button type="submit">Run</button>
-  </form>
+  <section>
+    <h2>Teach me a trick</h2>
+    <div class="chips">
+      <button type="button" data-say="open new tab and search huskies"><b>Fetch</b>“search huskies”</button>
+      <button type="button" data-say="open youtube and play lofi"><b>Sing</b>“play lofi”</button>
+      <button type="button" data-say="scroll down"><b>Dig</b>“scroll down”</button>
+      <button type="button" data-say="dark mode"><b>Night walk</b>“dark mode”</button>
+    </div>
+  </section>
 
-  <h2>Recent</h2>
-  <ul id="history"></ul>
+  <section>
+    <h2>Paw trail</h2>
+    <ul id="history"></ul>
+    <p class="empty">No paw prints yet.</p>
+  </section>
 
   <details>
-    <summary>What can I say?</summary>
-    <ul>
-      <li>"open new tab and search cats"</li>
-      <li>"search lofi on youtube"</li>
-      <li>"open youtube" / "open github.com"</li>
-      <li>"search Harry Potter Wikipedia and click the first link"</li>
-      <li>"open youtube and play humsafar song"</li>
-      <li>"type lofi and press enter"</li>
-      <li>"close tab" / "reopen closed tab" / "switch to tab 2"</li>
-      <li>"go back" / "refresh" / "scroll down"</li>
-      <li>"zoom in" / "mute" / "unmute"</li>
-      <li>"type Hello" / "click sign in"</li>
-      <li>"dark mode" / "read aloud" / "stop listening"</li>
-    </ul>
+    <summary>Every trick I know</summary>
+    <dl>
+      <dt>Search</dt>
+      <dd>"search cats" · "search lofi on youtube" · "click the first link"</dd>
+      <dt>Tabs</dt>
+      <dd>"open new tab" · "close tab" · "reopen closed tab" · "switch to tab 2"</dd>
+      <dt>Page</dt>
+      <dd>"go back" · "refresh" · "scroll down" · "zoom in" · "click sign in"</dd>
+      <dt>Typing</dt>
+      <dd>"type hello" · "press enter"</dd>
+      <dt>Media</dt>
+      <dd>"play humsafar song" · "pause" · "mute" · "full screen"</dd>
+      <dt>Reading</dt>
+      <dd>"read aloud" · "stop reading" · "reading mode" · "stop listening"</dd>
+    </dl>
   </details>
+
+  <form id="form">
+    <input id="input" placeholder="…or whisper it here" aria-label="Type a command" autocomplete="off">
+    <button type="submit">Go</button>
+  </form>
 
   <script src="parser.js"></script>
   <script src="actions.js"></script>
