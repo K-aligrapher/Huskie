@@ -59,6 +59,8 @@ assert.strictEqual(first("open a new tab").name, "newTab");
 assert.strictEqual(wake("Hey Huskie."), "");
 assert.strictEqual(wake("hey husky"), "");
 assert.strictEqual(wake("hey huskie, scroll down"), "scroll down");
+assert.strictEqual(wake("scroll down"), null);
+assert.strictEqual(wake("the husky is cute"), null);
 async function testYoutubePlaybackMatching() {
   const clicked = [];
   const entries = [
