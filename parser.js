@@ -32,6 +32,7 @@
   const goTo = "(?:open|switch to|go to|show|select)";
   rule(goTo + " tab (?:number )?(\\d+|one|two|to|too|three|four|for|five|six|seven|eight|nine|ten)", "switchTab", (m) => tabNumber(m[1]));
   rule(goTo + "(?: the)? (\\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last) tab", "switchTab", (m) => tabNumber(m[1]));
+  rule(goTo + "(?: the| my)? (?!.*\\bnew tab$)(.+?) tab", "switchTabName", (m) => m[1]);
   rule("(?:refresh|reload)(?: this| the)?(?: page| tab)?", "reload");
   rule("(?:go )?back", "back");
   rule("(?:go )?forward", "forward");
