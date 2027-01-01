@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Huskie",
-  "version": "2.2",
+  "version": "2.3",
   "description": "Control Chrome with your voice",
   "permissions": [
     "tabs",
