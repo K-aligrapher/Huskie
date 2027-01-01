@@ -153,6 +153,12 @@
     });
   }
 
+  // Returns what follows "hey huskie", or null when the wake word wasn't said.
+  function wake(text) {
+    const m = text.trim().match(/^(?:hey|hi|ok|okay)[,\s]+(?:huskie|husky|hasky)\b[,.!?\s]*(.*)$/i);
+    return m ? m[1].trim() : null;
+  }
+
   root.HuskieParser = { parse, clean };
   if (typeof module !== "undefined") module.exports = root.HuskieParser;
 })(typeof self !== "undefined" ? self : globalThis);
