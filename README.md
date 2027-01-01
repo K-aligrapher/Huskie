@@ -8,7 +8,7 @@
 
 [![Download v2.2](https://img.shields.io/badge/Download-v2.2-b4552d?style=for-the-badge)](https://github.com/K-aligrapher/Huskie/archive/refs/tags/v2.2.zip)
 
-![Version](https://img.shields.io/badge/version-2.3-3a2c20)
+![Version](https://img.shields.io/badge/version-2.2-3a2c20)
 ![Chrome](https://img.shields.io/badge/Chrome-116+-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-8a6a48)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
@@ -22,7 +22,6 @@
 
 ## Highlights
 
-- **Wake word:** switch it on and Huskie naps until you say "hey huskie".
 - **A companion, not a mic button:** Huskie naps when off, perks up to listen, smiles when a trick works and tilts his head when it doesn't.
 - **Multi-step commands:** "open new tab and search huskies" runs as one request.
 - **Stays with you:** the side panel keeps listening while you switch tabs.
@@ -65,13 +64,6 @@
 ### First use
 Click the Huskie icon to open the side panel, then tap the husky. If a tab asks for the microphone, choose **Allow**, close that tab and tap the husky again.
 
-## Wake word and shortcut
-
-- **Shortcut:** press `Alt+Shift+H` to open Huskie. You can change it at `chrome://extensions/shortcuts`.
-- **Wake word:** tick **Wait for "hey huskie"**, then tap the husky once. He naps until you say "hey huskie", and goes back to sleep after 10 seconds of quiet.
-
-The side panel must stay open, and the microphone stays on while he naps.
-
 ## Commands
 
 Say one command, or chain several with **and** or **then**. You can also type them in the box at the bottom of the panel.
@@ -100,8 +92,7 @@ Say one command, or chain several with **and** or **then**. You can also type th
 | `open new tab` | New tab |
 | `close tab` | Closes the tab |
 | `reopen closed tab` | Restores it |
-| `open the 4th tab` | Jumps to a tab |
-| `go to the YouTube tab` | Finds it by name |
+| `switch to tab two` | Jumps to a tab |
 | `go back` / `refresh` | Navigates |
 
 </td>
@@ -197,10 +188,6 @@ Chrome blocks extensions on its own pages, such as <code>chrome://settings</code
 <br>
 Click reload on Huskie in <code>chrome://extensions</code>, then reopen the panel.
 </details>
-
-## Roadmap
-
-Next release: **custom tricks**, where you teach Huskie your own phrases.
 
 ## Contributors
 

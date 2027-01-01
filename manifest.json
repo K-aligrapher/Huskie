@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Huskie",
-  "version": "2.3",
+  "version": "2.2",
   "description": "Control Chrome with your voice",
   "permissions": [
     "tabs",
@@ -24,7 +24,7 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "Open Huskie (Alt+Shift+H)"
+    "default_title": "Open Huskie"
   },
   "icons": {
     "16": "icons/icon16.png",
@@ -35,13 +35,5 @@
   "minimum_chrome_version": "116",
   "side_panel": {
     "default_path": "sidepanel.html"
-  },
-  "commands": {
-    "_execute_action": {
-      "suggested_key": {
-        "default": "Alt+Shift+H"
-      },
-      "description": "Open Huskie"
-    }
   }
 }

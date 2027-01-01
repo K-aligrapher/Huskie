@@ -8,16 +8,12 @@ let treats = Number(localStorage.getItem("treats")) || 0;
 let moodTimer = null;
 $("treats").textContent = treats;
 
-$("wake").checked = localStorage.getItem("wakeWord") === "on";
-let awake = false;
-let napTimer = null;
-
 // The dog's face shows what is going on; reactions fade back to listening or napping.
 function setMood(mood) {
   clearTimeout(moodTimer);
   document.body.dataset.mood = mood;
   if (mood === "happy" || mood === "confused") {
-    moodTimer = setTimeout(() => setMood(listening && awake ? "listen" : "sleep"), 2500);
+    moodTimer = setTimeout(() => setMood(listening ? "listen" : "sleep"), 2500);
   }
 }
 
@@ -26,31 +22,11 @@ function setStatus(text, isError = false) {
   $("status").classList.toggle("error", isError);
 }
 
-const NAP_STATUS = 'Napping. Say "hey huskie" to wake me';
-
-function nap() {
-  clearTimeout(napTimer);
-  awake = false;
-  setMood("sleep");
-  setStatus(NAP_STATUS);
-}
-
-// Stay awake for a short while after the last thing said to him.
-function wakeUp() {
-  clearTimeout(napTimer);
-  awake = true;
-  setMood("listen");
-  setStatus("I'm all ears!");
-  napTimer = setTimeout(() => listening && $("wake").checked && nap(), 10000);
-}
-
 function setListening(on) {
   listening = on;
   $("mic").setAttribute("aria-pressed", String(on));
   $("mic").setAttribute("aria-label", on ? "Stop listening" : "Start listening");
-  clearTimeout(napTimer);
-  awake = on && !$("wake").checked;
-  setMood(awake ? "listen" : "sleep");
+  setMood(on ? "listen" : "sleep");
 }
 
 function stop() {
@@ -80,7 +56,7 @@ function start() {
     for (let i = event.resultIndex; i < event.results.length; i++) {
       const text = event.results[i][0].transcript.trim();
       $("transcript").textContent = text;
-      if (event.results[i].isFinal && text) heard(text);
+      if (event.results[i].isFinal && text) enqueue(text);
     }
   };
   recognition.onerror = (event) => {
@@ -113,19 +89,10 @@ function start() {
     return setStatus("Couldn't start speech recognition: " + error.message, true);
   }
   setListening(true);
-  setStatus(awake ? "I'm all ears!" : NAP_STATUS);
+  setStatus("I'm all ears!");
 }
 
 let queue = Promise.resolve();
-
-function heard(text) {
-  if (!$("wake").checked) return enqueue(text);
-  const rest = HuskieParser.wake(text);
-  if (rest === null && !awake) return;
-  wakeUp();
-  const command = rest === null ? text : rest;
-  if (command) enqueue(command);
-}
 
 function enqueue(text) {
   queue = queue.then(() => execute(text));
@@ -160,13 +127,6 @@ function remember(text, failed) {
 }
 
 $("mic").onclick = () => (listening ? stop() : start());
-$("wake").onchange = () => {
-  localStorage.setItem("wakeWord", $("wake").checked ? "on" : "off");
-  if (!listening) return;
-  if ($("wake").checked) return nap();
-  wakeUp();
-  clearTimeout(napTimer);
-};
 $("form").onsubmit = (event) => {
   event.preventDefault();
   const text = $("input").value.trim();
