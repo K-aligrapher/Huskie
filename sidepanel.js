@@ -80,7 +80,7 @@ function start() {
     for (let i = event.resultIndex; i < event.results.length; i++) {
       const text = event.results[i][0].transcript.trim();
       $("transcript").textContent = text;
-      if (event.results[i].isFinal && text) enqueue(text);
+      if (event.results[i].isFinal && text) heard(text);
     }
   };
   recognition.onerror = (event) => {
