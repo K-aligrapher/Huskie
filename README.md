@@ -92,7 +92,7 @@ Say one command, or chain several with **and** or **then**. You can also type th
 | `open new tab` | New tab |
 | `close tab` | Closes the tab |
 | `reopen closed tab` | Restores it |
-| `switch to tab two` | Jumps to a tab |
+| `open the 4th tab` | Jumps to a tab |
 | `go back` / `refresh` | Navigates |
 
 </td>
