@@ -160,6 +160,13 @@ function remember(text, failed) {
 }
 
 $("mic").onclick = () => (listening ? stop() : start());
+$("wake").onchange = () => {
+  localStorage.setItem("wakeWord", $("wake").checked ? "on" : "off");
+  if (!listening) return;
+  if ($("wake").checked) return nap();
+  wakeUp();
+  clearTimeout(napTimer);
+};
 $("form").onsubmit = (event) => {
   event.preventDefault();
   const text = $("input").value.trim();
