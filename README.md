@@ -101,6 +101,7 @@ Say one command, or chain several with **and** or **then**. You can also type th
 | `close tab` | Closes the tab |
 | `reopen closed tab` | Restores it |
 | `open the 4th tab` | Jumps to a tab |
+| `go to the YouTube tab` | Finds it by name |
 | `go back` / `refresh` | Navigates |
 
 </td>
