@@ -46,6 +46,12 @@ assert.strictEqual(first("click sign in").name, "click");
 assert.strictEqual(first("hey husky zoom in").name, "zoom");
 assert.strictEqual(first("hey huskie zoom in").name, "zoom");
 
+for (const phrase of ["open the 4th tab", "open 4th tab", "go to the fourth tab", "open tab 4", "switch to tab four"]) {
+  assert.deepStrictEqual([first(phrase).name, first(phrase).arg], ["switchTab", 4], phrase);
+}
+assert.strictEqual(first("open the last tab").arg, -1);
+assert.strictEqual(first("open new tab").name, "newTab");
+
 async function testYoutubePlaybackMatching() {
   const clicked = [];
   const entries = [
