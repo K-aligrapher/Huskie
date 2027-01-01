@@ -8,6 +8,10 @@ let treats = Number(localStorage.getItem("treats")) || 0;
 let moodTimer = null;
 $("treats").textContent = treats;
 
+$("wake").checked = localStorage.getItem("wakeWord") === "on";
+let awake = false;
+let napTimer = null;
+
 // The dog's face shows what is going on; reactions fade back to listening or napping.
 function setMood(mood) {
   clearTimeout(moodTimer);
