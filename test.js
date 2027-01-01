@@ -56,6 +56,8 @@ assert.deepStrictEqual([first("go to the YouTube tab").name, first("go to the Yo
 assert.strictEqual(first("switch to gmail tab").arg, "gmail");
 assert.strictEqual(first("open youtube in new tab").name, "openUrl");
 assert.strictEqual(first("open a new tab").name, "newTab");
+assert.strictEqual(wake("Hey Huskie."), "");
+assert.strictEqual(wake("hey husky"), "");
 async function testYoutubePlaybackMatching() {
   const clicked = [];
   const entries = [
