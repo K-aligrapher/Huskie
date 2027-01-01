@@ -17,7 +17,7 @@ function setMood(mood) {
   clearTimeout(moodTimer);
   document.body.dataset.mood = mood;
   if (mood === "happy" || mood === "confused") {
-    moodTimer = setTimeout(() => setMood(listening ? "listen" : "sleep"), 2500);
+    moodTimer = setTimeout(() => setMood(listening && awake ? "listen" : "sleep"), 2500);
   }
 }
 
