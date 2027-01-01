@@ -8,7 +8,7 @@
 
 [![Download v2.2](https://img.shields.io/badge/Download-v2.2-b4552d?style=for-the-badge)](https://github.com/K-aligrapher/Huskie/archive/refs/tags/v2.2.zip)
 
-![Version](https://img.shields.io/badge/version-2.2-3a2c20)
+![Version](https://img.shields.io/badge/version-2.3-3a2c20)
 ![Chrome](https://img.shields.io/badge/Chrome-116+-4285F4?logo=googlechrome&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-8a6a48)
 ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
