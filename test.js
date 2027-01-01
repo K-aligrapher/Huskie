@@ -52,6 +52,8 @@ for (const phrase of ["open the 4th tab", "open 4th tab", "go to the fourth tab"
 assert.strictEqual(first("open the last tab").arg, -1);
 assert.strictEqual(first("open new tab").name, "newTab");
 
+assert.deepStrictEqual([first("go to the YouTube tab").name, first("go to the YouTube tab").arg], ["switchTabName", "YouTube"]);
+assert.strictEqual(first("switch to gmail tab").arg, "gmail");
 async function testYoutubePlaybackMatching() {
   const clicked = [];
   const entries = [
