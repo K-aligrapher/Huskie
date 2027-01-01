@@ -48,7 +48,9 @@ function setListening(on) {
   listening = on;
   $("mic").setAttribute("aria-pressed", String(on));
   $("mic").setAttribute("aria-label", on ? "Stop listening" : "Start listening");
-  setMood(on ? "listen" : "sleep");
+  clearTimeout(napTimer);
+  awake = on && !$("wake").checked;
+  setMood(awake ? "listen" : "sleep");
 }
 
 function stop() {
