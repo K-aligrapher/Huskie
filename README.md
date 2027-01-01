@@ -22,6 +22,7 @@
 
 ## Highlights
 
+- **Wake word:** switch it on and Huskie naps until you say "hey huskie".
 - **A companion, not a mic button:** Huskie naps when off, perks up to listen, smiles when a trick works and tilts his head when it doesn't.
 - **Multi-step commands:** "open new tab and search huskies" runs as one request.
 - **Stays with you:** the side panel keeps listening while you switch tabs.
