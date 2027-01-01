@@ -50,6 +50,19 @@ const HuskieActions = (() => {
     if (!tab) throw new Error("Tab " + (number || "?") + " not found");
     await chrome.tabs.update(tab.id, { active: true });
   };
+  handlers.switchTabName = async (name) => {
+    const squash = (text) => (text || "").toLowerCase().replace(/\s+/g, "");
+    const wanted = squash(name);
+    const current = await activeTab();
+    const tabs = await chrome.tabs.query({ windowType: "normal" });
+    // Start after the current tab, so asking again moves to the next match.
+    const start = tabs.findIndex((tab) => tab.id === current.id) + 1;
+    const ordered = [...tabs.slice(start), ...tabs.slice(0, start)];
+    const found = ordered.find((tab) => squash(tab.title).includes(wanted) || squash(tab.url).includes(wanted));
+    if (!found) throw new Error(`I couldn't find a ${name} tab`);
+    await chrome.tabs.update(found.id, { active: true });
+    await chrome.windows.update(found.windowId, { focused: true });
+  };
   handlers.reload = async () => chrome.tabs.reload((await activeTab()).id);
   handlers.back = async () => chrome.tabs.goBack((await activeTab()).id);
   handlers.forward = async () => chrome.tabs.goForward((await activeTab()).id);
