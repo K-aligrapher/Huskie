@@ -24,7 +24,14 @@
   rule("move(?: this| the)? tab (?:to the )?(left|right)", "moveTab", (m) => m[1].toLowerCase());
   rule("(?:reopen|restore)(?: the)?(?: last)?(?: closed)? tab", "reopenTab");
   const numbers = { one: 1, two: 2, to: 2, too: 2, three: 3, four: 4, for: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-  rule("(?:switch|go) to tab (?:number )?(\\d+|[a-z]+)", "switchTab", (m) => numbers[m[1].toLowerCase()] || Number(m[1]));
+  const ordinals = { first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10, last: -1 };
+  const tabNumber = (word) => {
+    const w = word.toLowerCase();
+    return ordinals[w] || numbers[w] || parseInt(w, 10);
+  };
+  const goTo = "(?:open|switch to|go to|show|select)";
+  rule(goTo + " tab (?:number )?(\\d+|one|two|to|too|three|four|for|five|six|seven|eight|nine|ten)", "switchTab", (m) => tabNumber(m[1]));
+  rule(goTo + "(?: the)? (\\d+(?:st|nd|rd|th)|first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|last) tab", "switchTab", (m) => tabNumber(m[1]));
   rule("(?:refresh|reload)(?: this| the)?(?: page| tab)?", "reload");
   rule("(?:go )?back", "back");
   rule("(?:go )?forward", "forward");
