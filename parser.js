@@ -159,6 +159,6 @@
     return m ? m[1].trim() : null;
   }
 
-  root.HuskieParser = { parse, clean };
+  root.HuskieParser = { parse, clean, wake };
   if (typeof module !== "undefined") module.exports = root.HuskieParser;
 })(typeof self !== "undefined" ? self : globalThis);
