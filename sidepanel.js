@@ -118,6 +118,15 @@ function start() {
 
 let queue = Promise.resolve();
 
+function heard(text) {
+  if (!$("wake").checked) return enqueue(text);
+  const rest = HuskieParser.wake(text);
+  if (rest === null && !awake) return;
+  wakeUp();
+  const command = rest === null ? text : rest;
+  if (command) enqueue(command);
+}
+
 function enqueue(text) {
   queue = queue.then(() => execute(text));
 }
