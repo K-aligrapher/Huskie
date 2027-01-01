@@ -113,7 +113,7 @@ function start() {
     return setStatus("Couldn't start speech recognition: " + error.message, true);
   }
   setListening(true);
-  setStatus("I'm all ears!");
+  setStatus(awake ? "I'm all ears!" : NAP_STATUS);
 }
 
 let queue = Promise.resolve();
