@@ -65,6 +65,13 @@
 ### First use
 Click the Huskie icon to open the side panel, then tap the husky. If a tab asks for the microphone, choose **Allow**, close that tab and tap the husky again.
 
+## Wake word and shortcut
+
+- **Shortcut:** press `Alt+Shift+H` to open Huskie. You can change it at `chrome://extensions/shortcuts`.
+- **Wake word:** tick **Wait for "hey huskie"**, then tap the husky once. He naps until you say "hey huskie", and goes back to sleep after 10 seconds of quiet.
+
+The side panel must stay open, and the microphone stays on while he naps.
+
 ## Commands
 
 Say one command, or chain several with **and** or **then**. You can also type them in the box at the bottom of the panel.
