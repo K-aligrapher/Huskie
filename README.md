@@ -198,6 +198,10 @@ Chrome blocks extensions on its own pages, such as <code>chrome://settings</code
 Click reload on Huskie in <code>chrome://extensions</code>, then reopen the panel.
 </details>
 
+## Roadmap
+
+Next release: **custom tricks**, where you teach Huskie your own phrases.
+
 ## Contributors
 
 <div align="center">
