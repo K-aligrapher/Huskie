@@ -26,6 +26,24 @@ function setStatus(text, isError = false) {
   $("status").classList.toggle("error", isError);
 }
 
+const NAP_STATUS = 'Napping. Say "hey huskie" to wake me';
+
+function nap() {
+  clearTimeout(napTimer);
+  awake = false;
+  setMood("sleep");
+  setStatus(NAP_STATUS);
+}
+
+// Stay awake for a short while after the last thing said to him.
+function wakeUp() {
+  clearTimeout(napTimer);
+  awake = true;
+  setMood("listen");
+  setStatus("I'm all ears!");
+  napTimer = setTimeout(() => listening && $("wake").checked && nap(), 10000);
+}
+
 function setListening(on) {
   listening = on;
   $("mic").setAttribute("aria-pressed", String(on));
