@@ -46,7 +46,7 @@ const HuskieActions = (() => {
   handlers.reopenTab = () => chrome.sessions.restore();
   handlers.switchTab = async (number) => {
     const tabs = await chrome.tabs.query({ lastFocusedWindow: true });
-    const tab = tabs[number - 1];
+    const tab = number === -1 ? tabs[tabs.length - 1] : tabs[number - 1];
     if (!tab) throw new Error("Tab " + (number || "?") + " not found");
     await chrome.tabs.update(tab.id, { active: true });
   };
